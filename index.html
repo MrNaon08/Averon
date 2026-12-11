@@ -908,7 +908,31 @@ window.addEventListener('resize',()=>{fitWord();fitMem();if(curScr==='unoScr')re
 
 /* ================= ONLINE ================= */
 let RM=null,RMstate='wait',ON=null;
-(async()=>{try{RM=await claude.use('room')}catch(e){RM=null}RMstate=RM?'ok':'none';if(curScr==='onScr')renderLobby()})();
+/* kendi sunucumuzda (Render vb.) çalışırken WebSocket odası */
+function wsRooms(){
+  return{join:name=>new Promise((res,rej)=>{
+    const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+    let me=null,mine={},others={},hs=[],errs=[],ok=false,closed=false;
+    const snap=()=>[{peer:me,sameTab:true,isMe:true,presence:mine},...Object.entries(others).map(([k,v])=>({peer:k,sameTab:false,isMe:false,presence:v}))];
+    const fire=()=>{const ps=snap();hs.forEach(h=>{try{h({peers:ps})}catch(e){}})};
+    const ping=setInterval(()=>{if(ws.readyState===1)ws.send('{"t":"ping"}')},25000);
+    ws.onopen=()=>ws.send(JSON.stringify({t:'join',room:name}));
+    ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+      if(m.t==='hi'){me=m.me;others=m.peers||{};ok=true;res(room);fire()}
+      else if(m.t==='p'){others[m.peer]=m.pr;fire()}
+      else if(m.t==='bye'){delete others[m.peer];fire()}};
+    ws.onerror=()=>{if(!ok)rej(new Error('ws'))};
+    ws.onclose=()=>{clearInterval(ping);if(!ok)rej(new Error('ws'));else if(!closed)errs.forEach(f=>{try{f()}catch(e){}})};
+    const room={name,
+      presence:async patch=>{mine=Object.assign({},mine,JSON.parse(JSON.stringify(patch)));if(ws.readyState===1)ws.send(JSON.stringify({t:'p',patch}));fire()},
+      peers:snap,
+      onPeers:(h,onErr)=>{hs.push(h);if(onErr)errs.push(onErr);setTimeout(()=>h({peers:snap()}),0);return()=>{hs=hs.filter(x=>x!==h);errs=errs.filter(x=>x!==onErr)}},
+      leave:async()=>{closed=true;try{ws.close()}catch(e){}},connected:()=>ws.readyState===1};
+  })};
+}
+(async()=>{try{RM=await claude.use('room')}catch(e){RM=null}
+  if(!RM&&/^https?:$/.test(location.protocol)&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname))RM=wsRooms();
+  RMstate=RM?'ok':'none';if(curScr==='onScr')renderLobby()})();
 const olWord=()=>!!(ON&&ON.st&&ON.st.g==='word');
 const olMem=()=>!!(ON&&ON.st&&ON.st.g==='mem');
 const enc=w=>btoa(unescape(encodeURIComponent(L(w).reverse().join(''))));

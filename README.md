@@ -5,6 +5,19 @@ Tarayıcıda oynanan küçük oyun salonu: Harfiyen, Beşlik, Hafıza Kartları,
 Tek dosya: `index.html`. Kurulum gerekmez, dosyayı açman yeterli.
 
 ## Render'da yayınlama
-Render'da **New → Blueprint** seç ve `averon` deposunu bağla. `render.yaml` sayfayı statik site olarak yayınlar.
+Render'da **New → Blueprint** seç ve `averon` deposunu bağla. `render.yaml` bir Node web servisi kurar (`server.js`).
+Sunucu sayfayı sunar ve online odaları (oda kodu ile oynama) WebSocket üzerinden çalıştırır.
 
-Not: Online oda (kodla oynama) yalnızca Claude sayfasında çalışır. Burada tek kişilik ve aynı cihazda çok oyunculu modlar çalışır.
+## Online oynama
+1. Bir kişi **Online → Oda kur** der, 5 harfli kod çıkar.
+2. Arkadaşı aynı siteyi açar, **Online**'a girer, kodu yazıp **Katıl** der.
+3. Oda sahibi oyunu seçer ve başlatır.
+
+Ücretsiz Render planında site 15 dakika kullanılmazsa uyur; ilk açılış 30–60 saniye sürebilir.
+
+## Yerelde çalıştırma
+```
+npm install
+npm start
+```
+Sonra http://localhost:10000 adresini aç.
