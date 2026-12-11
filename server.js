@@ -14,6 +14,10 @@ const server = http.createServer((req, res) => {
     return res.end(page());
   }
   if (url === '/health') { res.writeHead(200); return res.end('ok'); }
+  if (url === '/vendor/three.module.min.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=604800' });
+    return fs.createReadStream(path.join(__dirname, 'vendor', 'three.module.min.js')).pipe(res);
+  }
   res.writeHead(404); res.end('Bulunamadı');
 });
 

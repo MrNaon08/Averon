@@ -15,6 +15,12 @@ Sunucu sayfayı sunar ve online odaları (oda kodu ile oynama) WebSocket üzerin
 
 Ücretsiz Render planında site 15 dakika kullanılmazsa uyur; ilk açılış 30–60 saniye sürebilir.
 
+## Sesli konuşma
+Online odalarda lobiden **Bas konuş** ya da **Hep açık** seçilir. Ses oyunun kendi sunucusu üzerinden iletilir; sadece bu sitede çalışır.
+
+## 3D masa
+Kör Sağır Dilsiz'deki 3D oda [three.js](https://threejs.org) ile çizilir (`vendor/three.module.min.js`, MIT lisansı).
+
 ## Yerelde çalıştırma
 ```
 npm install
