@@ -952,7 +952,10 @@ async function olEnter(code,host){
   olStatus.pre='Bağlanıyor…';renderLobby();
   let nr;
   try{nr=await RM.join('sz-'+code.toLowerCase())}
-  catch(e){olStatus.pre=e&&e.code==='not_permitted'?'Bu hesapla online odaya girilemiyor. Sayfanın sana paylaşılmış olması gerekiyor.':'Odaya bağlanılamadı, tekrar dene.';renderLobby();return}
+  catch(e){
+    if(e&&e.message==='ws'){let h=0;try{h=(await fetch('/health',{cache:'no-store'})).status}catch(x){}
+      olStatus.pre=h===200?'Oda sunucusuna bağlanılamadı. Sayfayı yenileyip tekrar dene.':'Bu sitede oda sunucusu çalışmıyor. Render\'da site "Static Site" olarak kurulmuş; "Web Service" (Blueprint) olarak kurulmalı.';renderLobby();return}
+    olStatus.pre=e&&e.code==='not_permitted'?'Bu hesapla online odaya girilemiyor. Sayfanın sana paylaşılmış olması gerekiyor.':'Odaya bağlanılamadı, tekrar dene.';renderLobby();return}
   olStatus.pre='';
   ON={code,host,nr,me:null,hostPeer:null,st:null,seen:{},acts:[],actId:0,cur:[],key:'',mkey:'',revealed:0,turnSeen:'',endShown:false,status:'',unsub:[]};
   nr.presence({p:{n:S.olName,h:host?1:0},acts:[],ty:''}).catch(()=>{});
