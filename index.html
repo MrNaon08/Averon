@@ -1738,9 +1738,9 @@ document.addEventListener('submit',e=>{if(e.target.id==='bTalk'){e.preventDefaul
 
 
 /* ================= TESTER HESABI ================= */
-// Not: bu bir oyun içi kolaylık; şifre sayfanın kodunda durduğu için gerçek bir güvenlik değildir.
 let TESTER=localStorage.getItem('sezan-tester')==='1',bTestRole='';
-const TUSERS=['selin admin','selim admin','verix'];
+const TKEYS=['1k6a222','1nu98bd','tbodlm'];
+const thash=s=>{let x=0x811c9dc5;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,0x01000193)>>>0}return x.toString(36)};
 function testerUI(){const b=$('lockBtn');if(b){b.textContent=TESTER?'🔓':'🔒';b.classList.toggle('on',TESTER)}document.body.classList.toggle('tester',TESTER)}
 function lockModal(){
   if(TESTER){modal(`<h2>🔓 Tester hesabı açık</h2><p>Her şey açık: mağaza ücretsiz, online oyunlar tek kişiyle başlar, Kör Sağır Dilsiz'de rolünü üstteki düğmelerle değiştirebilirsin.</p><div class="row2"><button class="btn" data-act="testerOff">Tester'ı kapat</button><button class="btn main" data-act="close">Tamam</button></div>`);return}
@@ -1749,7 +1749,7 @@ function lockModal(){
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='testerForm')return;e.preventDefault();
   const u=$('tUser').value.trim().toLocaleLowerCase('tr').replace(/\s+/g,' '),pw=$('tPass').value.trim();
-  if(TUSERS.includes(u)&&pw==='1108'){TESTER=true;localStorage.setItem('sezan-tester','1');testerUI();closeModal();confetti();toast('Tester hesabı açıldı!');if(curScr==='bmbScr'){bKey='';renderBomb()}}
+  if(TKEYS.includes(thash('sz|'+u+'|'+pw))){TESTER=true;localStorage.setItem('sezan-tester','1');testerUI();closeModal();confetti();toast('Tester hesabı açıldı!');if(curScr==='bmbScr'){bKey='';renderBomb()}}
   else{$('tErr').textContent='Kullanıcı adı ya da şifre yanlış.';$('tPass').value=''}});
 document.addEventListener('click',e=>{
   const t=e.target.closest('#lockBtn,[data-act=testerOff],[data-trole]');if(!t)return;
