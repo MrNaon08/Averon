@@ -27,3 +27,14 @@ npm install
 npm start
 ```
 Sonra http://localhost:10000 adresini aç.
+
+## Sezan 3D Stüdyo (`/studio`)
+
+Blok kodlamayla 3D oyun yapma stüdyosu. Sitenin adresinin sonuna `/studio` yazınca açılır.
+
+- Sahne düzenleyici: küp, küre, plaka, rampa, para, ağaç, bitiş bayrağı, yazı, ışık, 3D model (.glb) ve fotoğraf.
+- Her nesnenin kendi blok kodu var (Blockly). Olaylar: oyun başlayınca, her karede, oyuncu değince, dokununca, tuşa basınca, haber gelince.
+- Ana ekran, kazanma ve kaybetme ekranları düzenlenebilir.
+- Oyunlar cihazda (IndexedDB) saklanır; dosya olarak indirilebilir.
+- **Yayınla**: oyun sunucuya kaydedilir (`/api/games`) ve Sezan Studio Games'teki Topluluk Oyunları bölümünde çıkar.
+- Not: Render'ın ücretsiz planında disk kalıcı değildir; sunucu yeniden başlarsa yayınlanan oyunlar silinebilir. Kalıcı olması için Render'da "Disk" eklenip `DATA_DIR` o diske yönlendirilmeli (ücretli) ya da bir veritabanı kullanılmalı.

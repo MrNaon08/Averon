@@ -1,0 +1,2 @@
+Blockly 11.2.2 — Copyright Google LLC — Apache License 2.0
+https://github.com/google/blockly/blob/master/LICENSE

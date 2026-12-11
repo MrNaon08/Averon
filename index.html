@@ -548,6 +548,10 @@ body:has(#vcBox:not([hidden])) .scr{padding-bottom:84px}
 .pit .pe{font-size:28px;text-align:center}.pit .pd{margin:2px 0 0;font-size:12px;color:#e8d6b4}.pit small{color:#bba57f}.pv{color:#ffd34d}
 .pmax{color:#4ade80;font-weight:800;font-size:13px}.pgold2{color:#ffd34d;margin-left:6px}
 @media (max-width:520px){.pc{font-size:11px;padding:4px 7px}.pnav small{font-size:9px}.pnav b{font-size:17px}.pact{font-size:17px;padding:10px 18px}.phint{font-size:12px;top:72px}.pjoy{width:112px;height:112px}.pb{width:62px;height:62px}.pb.pjump{width:76px;height:76px}.pact{bottom:102px}.phud{right:96px}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.ccard{display:grid;gap:3px;text-decoration:none;color:inherit;background:rgba(0,0,0,.25);border-radius:14px;padding:6px;transition:transform .15s}.ccard:hover{transform:translateY(-3px)}
+.ccard .cth{aspect-ratio:16/10;border-radius:10px;background:#0c0a1d center/cover no-repeat;display:grid;place-items:center;font-size:30px}
+.ccard b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccard small{font-size:11px;opacity:.75}.cmute{margin:0;opacity:.75;font-size:14px}
 #modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,12,.62);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
 .sheet{background:#101a5c;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:88dvh;overflow:auto;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -620,6 +624,11 @@ body:has(#vcBox:not([hidden])) .scr{padding-bottom:84px}
       <h2>Piramit Ustası</h2><p>Mısırlı ol, rengini seç! Kıyıdan kil topla, karıştır, kalıba dök, tuğlaları piramide diz. Dükkândan alet al, ağırlık ve koşuyla güçlen.</p>
       <div class="tags"><span>3D</span><span>Mısır</span><span>Dükkân</span></div>
       <div class="row2"><button class="btn go" data-start="pir">Oyna</button></div>
+    </div>
+    <div class="gcard wide" style="--i:7;--a1:#7b5cff;--a2:#22c5e6">
+      <h2>🌍 Topluluk Oyunları</h2><p>Sezan 3D Stüdyo'da blok kodlamayla yapılıp yayınlanan oyunlar. Sen de kendi 3D oyununu yap, yayınla, burada çıksın!</p>
+      <div class="cgrid" id="commList"><p class="cmute">Yükleniyor…</p></div>
+      <div class="row2"><a class="btn go" href="/studio/" id="studioLink">🛠️ Oyun Stüdyosu'nu aç</a><button class="btn" data-act="olComm">↻ Yenile</button></div>
     </div>
   </div>
   <p class="foot">Sezan Studio Games · puanların ve temaların bu cihazda saklanır</p>
@@ -741,7 +750,12 @@ function show(id){
   if(id==='shopScr')renderShop();
   requestAnimationFrame(()=>{if(id==='wordScr')fitWord();if(id==='memScr')fitMem();if(id==='unoScr')renderUno();if(id==='bmbScr')renderBomb()});
 }
-function renderMenu(){const sb=$('sfxBtn');if(sb)sb.textContent=S.sfxOff?'Ses kapalı':'Ses açık';$('menuInv').innerHTML=`<span class="chip">Harf jokeri <b>${TESTER?'∞':S.inv.joker}</b></span><span class="chip">Kalkan <b>${TESTER?'∞':S.inv.shield}</b></span>`}
+let commT=0;
+async function loadComm(force){const el=$('commList');if(!el||(!force&&Date.now()-commT<60000))return;commT=Date.now();
+  try{const r=await fetch('/api/games',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+    el.innerHTML=j.games.length?j.games.slice(0,24).map(g=>`<a class="ccard" href="/studio/?oyna=${esc(g.id)}"><span class="cth" style="${g.thumb&&/^data:image\//.test(g.thumb)?`background-image:url('${g.thumb}')`:''}">${g.thumb?'':'🎮'}</span><b>${esc(g.title)}</b><small>${esc(g.author)} · ▶ ${+g.plays||0}</small></a>`).join(''):'<p class="cmute">Henüz yayınlanan oyun yok. İlk oyunu sen yap!</p>'}
+  catch(e){el.innerHTML='<p class="cmute">Topluluk oyunları sadece sitede görünür (Render adresinden aç).</p>';const l=$('studioLink');if(l&&!/onrender|localhost/.test(location.host))l.hidden=true}}
+function renderMenu(){loadComm();const sb=$('sfxBtn');if(sb)sb.textContent=S.sfxOff?'Ses kapalı':'Ses açık';$('menuInv').innerHTML=`<span class="chip">Harf jokeri <b>${TESTER?'∞':S.inv.joker}</b></span><span class="chip">Kalkan <b>${TESTER?'∞':S.inv.shield}</b></span>`}
 
 /* ---------- pencere ---------- */
 function modal(html){$('sheet').innerHTML=html;$('modal').hidden=false;const b=$('sheet').querySelector('button');if(b)b.focus()}
@@ -1400,6 +1414,7 @@ document.addEventListener('click',e=>{
   else if(d.olc&&ON&&ON.host&&ON.st){const [k,v]=d.olc.split(':');ON.st.cfg[k]=(k==='rounds'||k==='n'||k==='seats'||k==='lv')?+v:v;pushSt()}
   else if(d.act==='olNext')olAct({t:'next'});
   else if(d.act==='olLobby'){closeModal();olToLobby()}
+  else if(d.act==='olComm')loadComm(true);
   else if(d.act==='olExit'){closeModal();show('menu')}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='olCode'){e.preventDefault();olEnter(e.target.value,false)}});
