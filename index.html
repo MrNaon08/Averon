@@ -512,10 +512,14 @@ body:has(#vcBox:not([hidden])) .scr{padding-bottom:84px}
 .ptr{position:absolute;right:8px;top:8px;display:flex;gap:5px;align-items:center}
 .pc{padding:5px 9px;border-radius:999px;background:rgba(20,16,40,.72);color:#fff;font-size:13px;white-space:nowrap}.pc b{color:#ffd34d}
 .pbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,16,40,.72);font-size:17px;cursor:pointer}
-.phint{position:absolute;left:50%;transform:translateX(-50%);bottom:136px;max-width:92%;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.88);color:#3a2408;font-weight:700;font-size:14px;text-align:center}
-.pact{position:absolute;left:50%;transform:translateX(-50%);bottom:72px;padding:12px 26px;border:0;border-radius:18px;background:linear-gradient(#ffd34d,#f29b1a);color:#3a1d00;font:800 20px Rubik,sans-serif;box-shadow:0 6px 0 #a35a00,0 10px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
-.pact small{display:block;font-size:12px;font-weight:700;opacity:.8}.pact:active{transform:translateX(-50%) translateY(4px);box-shadow:0 2px 0 #a35a00}
-.pnav{position:absolute;left:6px;right:6px;bottom:6px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.phint{position:absolute;left:50%;transform:translateX(-50%);top:50px;max-width:92%;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.88);color:#3a2408;font-weight:700;font-size:14px;text-align:center}
+.pact{position:absolute;right:14px;bottom:118px;padding:12px 26px;border:0;border-radius:18px;background:linear-gradient(#ffd34d,#f29b1a);color:#3a1d00;font:800 20px Rubik,sans-serif;box-shadow:0 6px 0 #a35a00,0 10px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+.pact small{display:block;font-size:12px;font-weight:700;opacity:.8}.pact:active{transform:translateY(4px);box-shadow:0 2px 0 #a35a00}
+.pjoy{position:absolute;left:14px;bottom:14px;width:130px;height:130px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.18),rgba(20,16,40,.55));box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);pointer-events:auto;touch-action:none;display:grid;place-items:center}
+.pjoy i{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd34d 40%,#f29b1a);box-shadow:0 4px 10px rgba(0,0,0,.4);pointer-events:none;transition:transform .05s}.pjoy.on{box-shadow:inset 0 0 0 3px #ffd34d}
+.pbtns{position:absolute;right:14px;bottom:14px;display:flex;gap:10px;align-items:flex-end}
+.pb{width:74px;height:74px;border-radius:50%;border:0;background:rgba(20,16,40,.7);color:#fff;font-size:26px;display:grid;place-content:center;line-height:1;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.pb small{font-size:11px;margin-top:2px}.pb.pjump{width:88px;height:88px;background:rgba(42,111,219,.8)}.pb.on,.pb:active{background:#f29b1a}
 .pnav button{border:0;border-radius:12px;padding:5px 2px;background:rgba(20,16,40,.75);color:#fff;cursor:pointer;display:grid;justify-items:center;line-height:1.1}
 .pnav b{font-size:20px}.pnav small{font-size:11px}
 .pnav button.next{background:#f29b1a;animation:pnx 1s ease-in-out infinite alternate}.pnav button.here{outline:2px solid #ffd34d}
@@ -543,7 +547,7 @@ body:has(#vcBox:not([hidden])) .scr{padding-bottom:84px}
 .pit{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:14px;background:rgba(255,255,255,.07)}
 .pit .pe{font-size:28px;text-align:center}.pit .pd{margin:2px 0 0;font-size:12px;color:#e8d6b4}.pit small{color:#bba57f}.pv{color:#ffd34d}
 .pmax{color:#4ade80;font-weight:800;font-size:13px}.pgold2{color:#ffd34d;margin-left:6px}
-@media (max-width:520px){.pc{font-size:11px;padding:4px 7px}.pnav small{font-size:9px}.pnav b{font-size:17px}.pact{font-size:17px;padding:10px 18px}.phint{font-size:12px;bottom:124px}.phud{right:96px}}
+@media (max-width:520px){.pc{font-size:11px;padding:4px 7px}.pnav small{font-size:9px}.pnav b{font-size:17px}.pact{font-size:17px;padding:10px 18px}.phint{font-size:12px;top:72px}.pjoy{width:112px;height:112px}.pb{width:62px;height:62px}.pb.pjump{width:76px;height:76px}.pact{bottom:102px}.phud{right:96px}}
 #modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,12,.62);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
 .sheet{background:#101a5c;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:88dvh;overflow:auto;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -2492,6 +2496,7 @@ function prBuild(el){
   PR.lab={};for(const id in PST){const s=pStand(id),l=w3Label(`${PST[id].e} ${PST[id].n}`,'rgba(20,16,40,.82)','#ffffff',.72);l.position.set(s[0],3.4,s[1]-1.3);sc.add(l);PR.lab[id]=l}
   // karakter
   PR.ch=prPerson();sc.add(PR.ch.g);if(!PR.pos)PR.pos=new T3.Vector3(-6,0,2.4);PR.ch.g.position.copy(PR.pos);PR.ch.g.rotation.y=Math.PI;
+  PR.mark=new T3.Mesh(new T3.ConeGeometry(.35,.7,4),new T3.MeshStandardMaterial({color:0xffd34d,emissive:0x8a5a00}));PR.mark.rotation.x=Math.PI;const mk=new T3.Group();mk.add(PR.mark);PR.mark.rotation.z=Math.PI;sc.add(mk);PR.mark=mk;
   sc.add(cam);PR.fpr=prFpRig();PR.others={};PR.fp=P().view!=='tp';
   PR.tgt=null;PR.goal='';PR.at='';PR.fly=[];prArms();prSetView(PR.fp);prPyramid();PR.plv=pPyr().lv;
   // arayüz
@@ -2500,14 +2505,23 @@ function prBuild(el){
     <div class="ptr"><span class="pc">💪 <b id="pcStr"></b></span><span class="pc">👟 <b id="pcSpd"></b></span><button class="pbtn" id="pView" data-pview title="Bakış: 1. şahıs / dışarıdan">👁️</button><button class="pbtn" data-pcolor title="Rengini seç">🎨</button></div>
     <div class="phint" id="pHint"></div>
     <button class="pact" id="pAct" hidden></button>
-    <div class="pnav">${Object.keys(PST).map(id=>`<button data-pgo="${id}"><b>${PST[id].e}</b><small>${PST[id].n}</small></button>`).join('')}</div>
+    <div class="pjoy" id="pJoy"><i id="pKnob"></i></div>
+    <div class="pbtns"><button class="pb" id="pRunB">🏃<small>Koş</small></button><button class="pb pjump" id="pJump">⤒<small>Zıpla</small></button></div>
     <div class="ppan" id="pPan" hidden><div class="ppin" id="pPin"></div></div>`;
   el.appendChild(ui);
   const cv=r.domElement;let dr=null;
   cv.addEventListener('pointerdown',e=>{dr={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,cy:PR.cy,id:e.pointerId,mv:false};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!dr||dr.id!==e.pointerId)return;const dx=e.clientX-dr.sx,dy=e.clientY-dr.sy;if(Math.abs(dx)+Math.abs(dy)>8)dr.mv=true;
     if(PR.fp){if(dr.mv){PR.yaw-=(e.clientX-dr.lx)*.006;PR.pitch=Math.max(-1.2,Math.min(.8,PR.pitch-(e.clientY-dr.ly)*.005));PR.look=performance.now()}}else if(Math.abs(dx)>8)PR.cy=dr.cy-dx*.006;dr.lx=e.clientX;dr.ly=e.clientY});
-  const up=e=>{const d=dr;dr=null;if(!d||e.type!=='pointerup')return;if(Math.abs(e.clientX-d.sx)+Math.abs(e.clientY-d.sy)>10)return;prTap(e)};
+  const up=()=>{dr=null};
+  // joystick
+  const jy=ui.querySelector('#pJoy'),kn=ui.querySelector('#pKnob');let jid=null;PR.joy={x:0,y:0};
+  const jmv=e=>{const r=jy.getBoundingClientRect(),R=r.width*.38;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const L=Math.hypot(dx,dy);if(L>R){dx*=R/L;dy*=R/L}kn.style.transform=`translate(${dx}px,${dy}px)`;PR.joy={x:dx/R,y:dy/R}};
+  jy.addEventListener('pointerdown',e=>{jid=e.pointerId;jy.setPointerCapture(jid);jy.classList.add('on');jmv(e);e.preventDefault()});
+  jy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmv(e)});
+  const jup=e=>{if(e.pointerId!==jid)return;jid=null;PR.joy={x:0,y:0};kn.style.transform='';jy.classList.remove('on')};jy.addEventListener('pointerup',jup);jy.addEventListener('pointercancel',jup);
+  const rb=ui.querySelector('#pRunB');rb.addEventListener('pointerdown',e=>{PR.sprint=true;rb.classList.add('on');e.preventDefault()});const rup=()=>{PR.sprint=false;rb.classList.remove('on')};['pointerup','pointercancel','pointerleave'].forEach(k=>rb.addEventListener(k,rup));
+  ui.querySelector('#pJump').addEventListener('pointerdown',e=>{PR.jumpReq=true;e.preventDefault()});
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{PR.zoom=Math.max(.55,Math.min(1.6,PR.zoom+e.deltaY*.001));e.preventDefault()},{passive:false});
   const rs=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};rs();PR.ro=new ResizeObserver(rs);PR.ro.observe(el);
@@ -2528,8 +2542,7 @@ function prArrive(id){
   PR.at=id;PR.goal='';const p=P();
   const face={kiyi:[-1,0],kar:[0,-1],kalip:[0,-1],pir:[1,0],agir:[0,-1],kos:[0,-1],dukkan:[0,-1]}[id];PR.face=Math.atan2(face[0],face[1]);PR.fyaw=PR.face+Math.PI;PR.fpitch=id==='pir'?-.05:-.42;PR.look=0;
   if(id==='kar'&&p.carry.k==='kil'&&p.carry.n>0){p.vat+=p.carry.n;toast(`${p.carry.n} kil kazana kondu`);p.carry={k:'',n:0};sfx('pop');prSave()}
-  if(id==='agir')prGym();if(id==='kos')prRun();if(id==='dukkan')prShop();
-  prHud();
+  if(id!=='kar')sfx('pop');prHud();
 }
 
 function prNext(){
@@ -2540,7 +2553,7 @@ function prNext(){
   if(p.vat>=1&&empty&&c.k!=='kil')return['kar','Kazanda kil var: karıştır, çamur kalıba dökülsün'];
   if(c.k==='kil')return['kiyi','Biraz daha kil topla ya da kazana götür'];
   if(!empty)return['kalip','Tuğlaların kurumasını bekle…'];
-  return['kiyi','Kıyıya git, kil topla'];
+  return['kiyi','Kıyıda kil topla ⛏️'];
 }
 function prHud(){
   const p=P();if(!$('pcCarry'))return;const c=p.carry,ms=pMolds().slice(0,pMoldN());
@@ -2549,7 +2562,7 @@ function prHud(){
   const rd=pReady(),dry=ms.filter(t=>t&&Date.now()-t<pDry()).length;$('pcMold').innerHTML=`🧱 <b>${rd}</b> hazır${dry?` · ${dry} kuruyor`:''}`;
   {const q=pPyr();$('pcPyr').innerHTML=`🔺 <b>${q.placed}/${pTotal(q.lv)}</b> · Sv ${q.lv}${prOn()?` · 👥 ${ON.st.players.length}`:''}`}
   $('pcStr').textContent='Lv '+p.str;$('pcSpd').textContent='Lv '+p.spd;$('pGold').textContent=p.gold;
-  const [nx,tx]=prNext();$('pHint').textContent=PR.goal?`${PST[PR.goal].e} ${PST[PR.goal].n} tarafına gidiyorsun…`:'👉 '+tx;
+  const [nx,tx]=prNext();PR.nx=nx;$('pHint').textContent=(nx!==PR.at?`🔻 ${PST[nx].e} ${PST[nx].n} · `:'')+tx;
   document.querySelectorAll('[data-pgo]').forEach(b=>{b.classList.toggle('next',b.dataset.pgo===nx);b.classList.toggle('here',b.dataset.pgo===PR.at)});
   const a=$('pAct'),id=PR.at;let t='';
   if(id==='kiyi')t=`⛏️ Kil topla <small>${c.k==='kil'?c.n:0}/${pCap()}</small>`;
@@ -2661,9 +2674,10 @@ function prLoop(t){
   PR.raf=requestAnimationFrame(prLoop);const dt=Math.min(.05,(t-PR.last)/1000);PR.last=t;const sec=t/1000;
   const ch=PR.ch,g=ch.g;let moving=false;const ang=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
   // klavye (WASD / oklar)
-  const K=PR.keys||{},kf=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0),ks=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0);
-  if(kf||ks){PR.tgt=null;PR.goal='';if(PR.at){PR.at='';prHud()}const yw=PR.fp?PR.yaw:PR.cy;const fx=-Math.sin(yw),fz=-Math.cos(yw),rx=Math.cos(yw),rz=-Math.sin(yw);
-    const d=new T3.Vector3(fx*kf+rx*ks,0,fz*kf+rz*ks).normalize();g.position.addScaledVector(d,pSpeed()*dt);g.position.x=Math.max(-17.4,Math.min(26,g.position.x));g.position.z=Math.max(-16,Math.min(13,g.position.z));moving=true;
+  const K=PR.keys||{},J=PR.joy||{x:0,y:0};let kf=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-J.y,ks=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+J.x;
+  const km=Math.hypot(kf,ks);if(km>1){kf/=km;ks/=km}
+  if(km>.12){PR.tgt=null;PR.goal='';const yw=PR.fp?PR.yaw:PR.cy;const fx=-Math.sin(yw),fz=-Math.cos(yw),rx=Math.cos(yw),rz=-Math.sin(yw);
+    const d=new T3.Vector3(fx*kf+rx*ks,0,fz*kf+rz*ks);const sp=pSpeed()*(PR.sprint||K.ShiftLeft||K.ShiftRight?1.65:1);g.position.addScaledVector(d,sp*dt);d.normalize();g.position.x=Math.max(-17.4,Math.min(26,g.position.x));g.position.z=Math.max(-16,Math.min(13,g.position.z));moving=true;
     if(!PR.fp)g.rotation.y+=ang(Math.atan2(d.x,d.z)-g.rotation.y)*Math.min(1,dt*12)}
   if(PR.tgt){const d=new T3.Vector3().subVectors(PR.tgt,g.position);d.y=0;const L=d.length(),st=pSpeed()*dt;
     if(L<=st){g.position.copy(PR.tgt);PR.tgt=null;if(PR.goal){PR.arrT=t;prArrive(PR.goal)}}else{g.position.addScaledVector(d,st/L);moving=true;const ry=Math.atan2(d.x,d.z);
@@ -2674,7 +2688,12 @@ function prLoop(t){
   const sw=moving?Math.sin(sec*12)*.6:0;ch.legs[0].rotation.x=sw;ch.legs[1].rotation.x=-sw;
   const ca=Math.max(0,1-(t-PR.act)/350),holding=P().carry.n>0;
   ch.arms.forEach((a,i)=>{let tx=holding?-1.25:(moving?(i?sw:-sw)*.8:0);if(ca>0){if(PR.at==='agir')tx=-3*Math.sin(ca*Math.PI);else if(PR.at==='kos')tx=(i?1:-1)*Math.sin(sec*25)*.9;else tx=-1.4*Math.sin(ca*Math.PI)-(holding?.4:0)}a.p.rotation.x+=(tx-a.p.rotation.x)*.3});
-  g.position.y=moving?Math.abs(Math.sin(sec*12))*.06:0;PR.moving=moving;
+  if(PR.jumpReq){PR.jumpReq=false;if(!PR.jy){PR.vy=5.6;sfx('whoosh')}}
+  if(PR.jy||PR.vy){PR.jy=(PR.jy||0)+(PR.vy||0)*dt;PR.vy=(PR.vy||0)-15*dt;if(PR.jy<=0){PR.jy=0;PR.vy=0}}
+  g.position.y=(PR.jy||0)+(moving&&!PR.jy?Math.abs(Math.sin(sec*12))*.06:0);PR.moving=moving;
+  // yakındaki istasyon
+  {let best='',bd=2.4;if(g.position.x<-11.5&&Math.abs(g.position.z)<5){best='kiyi';bd=0}for(const id in PST){const s=pStand(id),d=Math.hypot(g.position.x-s[0],g.position.z-s[1]);if(d<bd){bd=d;best=id}}if(best!==PR.at){if(best)prArrive(best);else{PR.at='';prHud()}}}
+  if(PR.mark){const s=pStand(PR.nx||'kiyi');PR.mark.visible=PR.nx!==PR.at;PR.mark.position.set(s[0],2.7+Math.sin(sec*4)*.2,s[1]);PR.mark.rotation.y=sec*2}
   // birinci şahıs elleri
   if(PR.fp&&PR.fpr){PR.fpr.arms.forEach((a,i)=>{const sx=i?1:-1;let rx=holding?-.15:0,ry=holding?sx*.38:sx*.04,px=sx*.3,py=-.3+(moving?Math.sin(sec*12+i*Math.PI)*.025:0),pz=-.12;
     if(ca>0){const w=Math.sin(ca*Math.PI);if(PR.at==='agir'){rx=1.5*w;py+=.25*w}else if(PR.at==='kos'){rx=sx*Math.sin(sec*25)*.7}else if(PR.at==='pir'){rx=.3*w;pz-=.2*w}else{rx=-1*w;pz-=.1*w}}
@@ -2692,7 +2711,7 @@ function prLoop(t){
   if(t-PR.hudT>300){PR.hudT=t;prHud();prCarryVis();if(prOn()){const q=pPyr();if(PR.pkey!==q.lv+':'+q.placed&&!PR.fly.length)prPyramid();if(q.lv>(PR.plv||q.lv)){const o=PR.plv;PR.plv=q.lv;prComplete(o)}PR.plv=q.lv}}
   // kamera
   const cam=PR.cam,tp=g.position;
-  if(PR.fp){cam.position.set(tp.x,1.7+g.position.y*.5,tp.z);cam.rotation.set(PR.pitch,PR.yaw,0);if(cam.fov!==70){cam.fov=70;cam.updateProjectionMatrix()}}
+  if(PR.fp){cam.position.set(tp.x,1.7+g.position.y,tp.z);cam.rotation.set(PR.pitch,PR.yaw,0);if(cam.fov!==70){cam.fov=70;cam.updateProjectionMatrix()}}
   else{if(cam.fov!==50){cam.fov=50;cam.updateProjectionMatrix()}const D=9.5*PR.zoom,H=6.8*PR.zoom;const want=new T3.Vector3(tp.x+Math.sin(PR.cy)*D,H,tp.z+Math.cos(PR.cy)*D);cam.position.lerp(want,Math.min(1,dt*4));cam.lookAt(tp.x,1.2,tp.z-1)}
   PR.r.render(PR.sc,cam);
 }
@@ -2711,7 +2730,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keyup',e=>{if(PR.keys)PR.keys[e.code]=false});
 document.addEventListener('keydown',e=>{if(curScr==='pirScr'&&/^(Key[WASD]|Arrow)/.test(e.code)&&!e.target.closest('input')&&($('pPan')||{}).hidden!==false){PR.keys=PR.keys||{};PR.keys[e.code]=true;e.preventDefault()}});
-document.addEventListener('keydown',e=>{if(curScr!=='pirScr'||e.repeat)return;if(e.code==='Space'){const G=PR.mg;if(G&&G.upd&&G.pos!==undefined){e.preventDefault();prGymHit()}else if(G&&G.upd){e.preventDefault();prRunTap()}else if(PR.at){e.preventDefault();prAct()}}});
+document.addEventListener('keydown',e=>{if(curScr!=='pirScr'||e.repeat||e.target.closest('input'))return;const G=PR.mg;
+  if(e.code==='Space'){e.preventDefault();if(G&&G.upd&&G.pos!==undefined)prGymHit();else if(G&&G.upd)prRunTap();else PR.jumpReq=true}
+  else if(e.code==='KeyE'||e.code==='Enter'){if(!G&&PR.at){e.preventDefault();prAct()}}
+  else if(e.code.startsWith('Shift')){PR.keys=PR.keys||{};PR.keys[e.code]=true}});
+document.addEventListener('keyup',e=>{if(PR.keys&&e.code.startsWith('Shift'))PR.keys[e.code]=false});
 
 /* bombayı parmakla/fareyle eğ */
 document.addEventListener('pointermove',e=>{if(curScr!=='bmbScr')return;const w=$('bBomb');if(!w)return;const r=w.getBoundingClientRect();
