@@ -564,6 +564,8 @@ body:has(#vcBox:not([hidden])) .scr{padding-bottom:84px}
 @media (max-width:480px){.ttl{font-size:18px}.kr{gap:4px}.kb{gap:6px}.btn.sm{padding:0 10px}}
 @media (max-height:600px){.key{height:clamp(34px,8vh,46px)}.msg{min-height:28px}}
 @media (prefers-reduced-motion:reduce){.cell.rv,.cell.pop,.row.shake,.enter{animation:none}.card .inner{transition:none}#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash{animation:spFade .3s .4s forwards}}
+.gcard a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.gcard .art.sart{background:#1d1640 center/cover no-repeat;display:grid;place-items:center;font-size:54px;border-radius:16px;min-height:120px}
 </style>
 </head>
 <body class="bg-studio">
@@ -625,6 +627,7 @@ body:has(#vcBox:not([hidden])) .scr{padding-bottom:84px}
       <div class="tags"><span>3D</span><span>Mısır</span><span>Dükkân</span></div>
       <div class="row2"><button class="btn go" data-start="pir">Oyna</button></div>
     </div>
+    <div id="homeGames" style="display:contents"></div>
     <div class="gcard wide" style="--i:7;--a1:#7b5cff;--a2:#22c5e6">
       <h2>🌍 Topluluk Oyunları</h2><p>Sezan 3D Stüdyo'da blok kodlamayla yapılıp yayınlanan oyunlar. Sen de kendi 3D oyununu yap, yayınla, burada çıksın!</p>
       <div class="cgrid" id="commList"><p class="cmute">Yükleniyor…</p></div>
@@ -753,6 +756,10 @@ function show(id){
 let commT=0;
 async function loadComm(force){const el=$('commList');if(!el||(!force&&Date.now()-commT<60000))return;commT=Date.now();
   try{const r=await fetch('/api/games',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+    const th=g=>g.thumb&&/^data:image\//.test(g.thumb)?g.thumb:'';const hg=j.games.filter(g=>g.home).slice(0,30);j.games=j.games.filter(g=>!g.home);
+    const hEl=$('homeGames');if(hEl)hEl.innerHTML=hg.map((g,i)=>`<div class="gcard sgame" style="--i:${8+i};--a1:#7b5cff;--a2:#1d3a9e"><div class="art sart" style="${th(g)?`background-image:url('${th(g)}')`:''}">${th(g)?'':'🎮'}</div>
+      <h2>${esc(g.title)}</h2><p>${esc(g.desc||'Sezan Stüdyo\'da yapıldı.')}</p><div class="tags"><span>${g.dim==='2d'?'2D':'3D'}</span><span>${esc(g.author)}</span><span>▶ ${+g.plays||0}</span></div>
+      <div class="row2"><a class="btn go" href="/studio/?oyna=${esc(g.id)}">Oyna</a></div></div>`).join('');
     el.innerHTML=j.games.length?j.games.slice(0,24).map(g=>`<a class="ccard" href="/studio/?oyna=${esc(g.id)}"><span class="cth" style="${g.thumb&&/^data:image\//.test(g.thumb)?`background-image:url('${g.thumb}')`:''}">${g.thumb?'':'🎮'}</span><b>${esc(g.title)}</b><small>${esc(g.author)} · ▶ ${+g.plays||0}</small></a>`).join(''):'<p class="cmute">Henüz yayınlanan oyun yok. İlk oyunu sen yap!</p>'}
   catch(e){el.innerHTML='<p class="cmute">Topluluk oyunları sadece sitede görünür (Render adresinden aç).</p>';const l=$('studioLink');if(l&&!/onrender|localhost/.test(location.host))l.hidden=true}}
 function renderMenu(){loadComm();const sb=$('sfxBtn');if(sb)sb.textContent=S.sfxOff?'Ses kapalı':'Ses açık';$('menuInv').innerHTML=`<span class="chip">Harf jokeri <b>${TESTER?'∞':S.inv.joker}</b></span><span class="chip">Kalkan <b>${TESTER?'∞':S.inv.shield}</b></span>`}

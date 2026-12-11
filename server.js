@@ -18,7 +18,7 @@ for (const f of fs.readdirSync(DATA)) {
   if (!f.endsWith('.json')) continue;
   try { const g = JSON.parse(fs.readFileSync(path.join(DATA, f))); games.set(g.id, summary(g)); } catch {}
 }
-function summary(g) { return { id: g.id, title: g.title, author: g.author, desc: g.desc, thumb: g.thumb, created: g.created, updated: g.updated, plays: g.plays || 0 }; }
+function summary(g) { return { id: g.id, title: g.title, author: g.author, desc: g.desc, thumb: g.thumb, home: !!g.home, dim: g.dim || '3d', created: g.created, updated: g.updated, plays: g.plays || 0 }; }
 const hashKey = k => crypto.createHash('sha256').update('sz-studio|' + k).digest('hex');
 const clip = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const pubLog = new Map(); // ip -> zamanlar
@@ -65,7 +65,7 @@ async function api(req, res, url) {
     const key = old ? body.key : crypto.randomBytes(12).toString('hex');
     if (!id) id = crypto.randomBytes(5).toString('hex');
     const thumb = typeof body.thumb === 'string' && body.thumb.startsWith('data:image/') && body.thumb.length < 300000 ? body.thumb : '';
-    const g = { id, title: clip(body.title, 40) || 'Adsız oyun', author: clip(body.author, 20) || 'Anonim', desc: clip(body.desc, 200), thumb,
+    const g = { id, title: clip(body.title, 40) || 'Adsız oyun', author: clip(body.author, 20) || 'Anonim', desc: clip(body.desc, 200), thumb, home: !!body.home, dim: body.dim === '2d' ? '2d' : '3d',
       created: old ? old.created : now, updated: now, plays: old ? old.plays || 0 : 0, keyHash: hashKey(key), data: body.data };
     fs.writeFileSync(path.join(DATA, id + '.json'), JSON.stringify(g));
     games.set(id, summary(g)); log.push(now); pubLog.set(ip, log);
