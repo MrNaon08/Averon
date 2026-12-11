@@ -429,6 +429,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .tbar span{font-size:13px;font-weight:700;color:var(--near);margin-right:4px}
 .tbar button{border:0;border-radius:9px;padding:6px 10px;font:700 13px Rubik,sans-serif;background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer}
 .tbar button.on{background:var(--near);color:#2a1c00}
+
+.bomb{transform:rotateX(calc(9deg + var(--rx,0deg))) rotateY(var(--ry,0deg));transition:transform .25s ease-out,filter .5s}
+.b3d{animation:bfloat 5s ease-in-out infinite}
+@keyframes bfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) 0%,rgba(255,255,255,.18),transparent 55%);mix-blend-mode:screen}
+.lvbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+.lvbar span{font-size:13px;font-weight:700;color:var(--mute);margin-right:4px}
+.lvbar button{min-width:36px;border:0;border-radius:9px;padding:6px 8px;font:700 14px Rubik,sans-serif;background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer}
+.lvbar button.on{background:var(--near);color:#2a1c00}.lvbar button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){.b3d{animation:none}}
 #modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,12,.62);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
 .sheet{background:#101a5c;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:88dvh;overflow:auto;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -1215,7 +1225,8 @@ function roleLobby2(st){
   const pk=st.cfg.pick||{},me=st.players[myIdx()];
   const card=r=>{const i=st.players.findIndex(p=>p.k===pk[r]),p=st.players[i],mine=p&&me&&p.k===me.k;
     return`<button class="rpick${p?' taken':''}${mine?' mine':''}" data-prole="${r}"${p&&!mine?' disabled':''}><span class="rmk">${monkeySVG(ROLEPOSE[r])}</span><b>${ROLE[r]}</b><small>${p?esc(clean(p.n))+(mine?' (sen)':''):'Boş · dokun ve seç'}</small></button>`};
-  return`<label>Rolünü seç</label><div class="rpicks">${['kor','sagir','dilsiz'].map(card).join('')}</div><p style="margin:0;color:var(--mute);font-size:14px">Tam 3 kişi gerekir. Seçilmeyen roller rastgele dağıtılır; 4. kişi izleyici olur. Seçimini geri almak için tekrar dokun.</p>`;
+  const lv=st.cfg.lv||1,host=ON&&ON.host;
+  return`<label>Seviye</label><div class="seg">${Array.from({length:BMAX},(_,i)=>i+1).map(l=>`<button data-olc="lv:${l}" aria-pressed="${l===lv}"${host?'':' disabled'}>${l}</button>`).join('')}</div><p style="margin:0;color:var(--mute);font-size:13px">${BLV[lv].t/60|0}:${String(BLV[lv].t%60).padStart(2,'0')} süre · ${BLV[lv].s} hata hakkı · ${BLV[lv].m.length} modül</p><label>Rolünü seç</label><div class="rpicks">${['kor','sagir','dilsiz'].map(card).join('')}</div><p style="margin:0;color:var(--mute);font-size:14px">Tam 3 kişi gerekir. Seçilmeyen roller rastgele dağıtılır; 4. kişi izleyici olur. Seçimini geri almak için tekrar dokun.</p>`;
 }
 function renderLobby(){
   const b=$('onBody');
@@ -1250,7 +1261,7 @@ document.addEventListener('click',e=>{
   else if(d.ol==='start')olStart();
   else if(d.ol==='leave'){olLeave();renderLobby()}
   else if(d.ol==='copy'){const c=ON&&ON.code;if(c&&navigator.clipboard)navigator.clipboard.writeText(c).then(()=>toast('Kod kopyalandı: '+c),()=>toast('Kod: '+c));else if(c)toast('Kod: '+c)}
-  else if(d.olc&&ON&&ON.host&&ON.st){const [k,v]=d.olc.split(':');ON.st.cfg[k]=(k==='rounds'||k==='n'||k==='seats')?+v:v;pushSt()}
+  else if(d.olc&&ON&&ON.host&&ON.st){const [k,v]=d.olc.split(':');ON.st.cfg[k]=(k==='rounds'||k==='n'||k==='seats'||k==='lv')?+v:v;pushSt()}
   else if(d.act==='olNext')olAct({t:'next'});
   else if(d.act==='olLobby'){closeModal();olToLobby()}
   else if(d.act==='olExit'){closeModal();show('menu')}
@@ -1588,15 +1599,24 @@ const ROLEINFO={
   sagir:'Bombayı sen görürsün ve kabloyu sen kesersin. Ama <b>duyamazsın</b>. Gördüğünü anlat; Kör ve Dilsiz seni duyar. Dilsiz sana <b>işaretle</b> ne yapacağını gösterir.',
   dilsiz:'Bomba kural kitabı sende. Herkesi duyarsın ama <b>konuşamazsın</b>. Sadece işaret yapabilirsin ve işaretlerini sadece Sağır görür (Kör göremez).'
 };
-function bombNew(){
-  const n=4+Math.floor(Math.random()*3),c=Array.from({length:n},()=>'rbywk'[Math.floor(Math.random()*5)]);
+// seviyeler: süre (sn), izin verilen hata, modüller, kablo sayısı
+const BLV=[null,
+  {t:300,s:3,m:'wd',w:[4,4]},{t:300,s:3,m:'wdk',w:[4,5]},{t:270,s:3,m:'wdk',w:[4,6]},{t:240,s:3,m:'wdk',w:[5,6]},
+  {t:210,s:2,m:'wdk',w:[5,6]},{t:180,s:2,m:'wdk',w:[6,6]},{t:150,s:2,m:'wdk',w:[6,6]},{t:120,s:1,m:'wdk',w:[6,6]}];
+const BMAX=BLV.length-1;
+function bombNew(lv){
+  lv=Math.max(1,Math.min(BMAX,lv||1));const L=BLV[lv];
+  const n=L.w[0]+Math.floor(Math.random()*(L.w[1]-L.w[0]+1)),c=Array.from({length:n},()=>'rbywk'[Math.floor(Math.random()*5)]);
+  const B=bombNew0(n,c);B.lv=lv;B.left=L.t;B.max=L.s;if(!L.m.includes('k')){B.k.done=1;B.k.off=1}return B;
+}
+function bombNew0(n,c){
   return{id:Math.random().toString(36).slice(2,7),left:300,str:0,res:'',
     w:{c,p:'ABC'[Math.floor(Math.random()*3)],cut:[],done:0},
     d:{c:'rbyw'[Math.floor(Math.random()*4)],n:1+Math.floor(Math.random()*4),pr:0,done:0},
     k:{s:shuffle([...Array(12).keys()]).slice(0,4),m:['up','down','flat'][Math.floor(Math.random()*3)],pr:[],done:0},
     chat:[],cid:0,ro:null};
 }
-function bStrike(B){B.str++;if(B.str>=3)B.res='boom'}
+function bStrike(B){B.str++;if(B.str>=(B.max||3))B.res='boom'}
 function bApply(B,role,a){
   if(!B||B.res)return false;
   const hands=role==='sagir'||role==='all';
@@ -1623,8 +1643,8 @@ let BL=null,BI=null,bKey='',bPrev=null;
 const bOnline=()=>!!(ON&&ON.st&&ON.st.g==='bomba');
 const curB=()=>bOnline()?ON.st.b:BL;
 function myRole(){if(TESTER&&bTestRole)return bTestRole;if(!bOnline())return'all';const B=ON.st.b,mi=myIdx();if(!B.ro)return'izle';return Object.keys(B.ro).find(r=>B.ro[r]===mi)||'izle'}
-function startBomb(){
-  clearInterval(BI);BL=bombNew();bKey='';bPrev=null;show('bmbScr');renderBomb();
+function startBomb(lv){
+  clearInterval(BI);BL=bombNew(lv||S.bombLv||1);bKey='';bPrev=null;show('bmbScr');renderBomb();
   BI=setInterval(()=>{if(curScr!=='bmbScr'||bOnline()||!BL||BL.res)return;BL.left--;if(BL.left<=0){BL.left=0;BL.res='boom'}renderBomb()},1000);
 }
 function bAct(a){
@@ -1634,12 +1654,12 @@ function bAct(a){
 const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function bombPanel(B,inter){
   const dis=x=>(!inter||x)?' disabled':'';
-  return`<div class="b3d"><div class="bomb${B.res==='boom'?' dead':''}${B.res==='win'?' won':''}"><div class="dyn"><i></i><i></i><i></i><i></i><span class="fuse"></span></div><div class="bhead"><div class="ledt">${mmss(B.left)}</div><div class="strk" aria-label="Hata ${B.str}/3">${[0,1,2].map(i=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div></div>
+  return`<div class="b3d"><div class="bomb${B.res==='boom'?' dead':''}${B.res==='win'?' won':''}"><div class="dyn"><i></i><i></i><i></i><i></i><span class="fuse"></span></div><div class="bhead"><div class="ledt">${mmss(B.left)}</div><div class="strk" aria-label="Hata ${B.str}/${B.max||3}">${Array.from({length:B.max||3},(_,i)=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div></div>
   <div class="mods">
    <div class="mod${B.w.done?' ok':''}"><div class="mt">Kablolar<i></i></div><div class="wires">${B.w.c.map((c,i)=>`<button class="wire${B.w.cut.includes(i)?' cut':''}" style="--wc:var(--w-${c})" data-bw="${i}"${dis(B.w.done||B.w.cut.includes(i))}><span>${i+1}</span><em></em><i></i><em></em></button>`).join('')}</div></div>
    <div class="mod${B.d.done?' ok':''}"><div class="mt">Düğme<i></i></div><div class="dbox"><button class="bigb" style="--bc:var(--w-${B.d.c})" data-bp${dis(B.d.done)}>BAS</button><div class="dcnt">Basılan: <b>${B.d.pr}</b></div><button class="btn sm main" data-bs${dis(B.d.done)}>Tamam</button></div></div>
-   <div class="mod${B.k.done?' ok':''}"><div class="mt">Şifre<i></i></div><div class="kps">${B.k.s.map(s=>`<button class="kp${B.k.pr.includes(s)?' on':''}" data-bk="${s}"${dis(B.k.done||B.k.pr.includes(s))}><b>${SYM[s][0]}</b><small>${SYM[s][1]}</small></button>`).join('')}</div></div>
-  </div></div></div>`;
+   ${B.k.off?'':`<div class="mod${B.k.done?' ok':''}"><div class="mt">Şifre<i></i></div><div class="kps">${B.k.s.map(s=>`<button class="kp${B.k.pr.includes(s)?' on':''}" data-bk="${s}"${dis(B.k.done||B.k.pr.includes(s))}><b>${SYM[s][0]}</b><small>${SYM[s][1]}</small></button>`).join('')}</div></div>`}
+  </div><span class="glare"></span></div></div>`;
 }
 function manualHTML(){
   return`<div class="manual"><h3>Bomba Kural Kitabı</h3>
@@ -1680,14 +1700,17 @@ function renderBomb(){
     if(role!=='all'&&!TESTER)setTimeout(()=>modal(`<div class="rolemk">${monkeySVG(ROLEPOSE[role]||'')}</div><h2>Senin rolün: ${ROLE[role]}</h2><p>${ROLEINFO[role]||'Bu oyunu izliyorsun.'}</p><p>Süre 5 dakika, 3 hata yaparsanız bomba patlar.</p><button class="btn main" data-act="close">Anladım</button>`),300);
   }
   const mine=role==='sagir'||role==='all';
-  if($('bBomb'))$('bBomb').innerHTML=bombPanel(B,mine);
-  if($('bStat'))$('bStat').innerHTML=`<div class="bstat"><div class="ledt">${mmss(B.left)}</div><div class="strk">${[0,1,2].map(i=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div><span class="chip">Kablolar <b>${B.w.done?'✓':'…'}</b></span><span class="chip">Düğme <b>${B.d.done?'✓':'…'}</b></span><span class="chip">Şifre <b>${B.k.done?'✓':'…'}</b></span></div>`;
+  {const bb=$('bBomb');if(bb){const ph=bombPanel(B,mine),k=ph.replace(/<div class="ledt">[^<]*<\/div>/,'');
+    if(bb.dataset.h!==k){bb.dataset.h=k;bb.innerHTML=ph}else{const l=bb.querySelector('.ledt');if(l)l.textContent=mmss(B.left)}}}
+  if($('bStat'))$('bStat').innerHTML=`<div class="bstat"><div class="ledt">${mmss(B.left)}</div><div class="strk">${Array.from({length:B.max||3},(_,i)=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div><span class="chip">Kablolar <b>${B.w.done?'✓':'…'}</b></span><span class="chip">Düğme <b>${B.d.done?'✓':'…'}</b></span>${B.k.off?'':`<span class="chip">Şifre <b>${B.k.done?'✓':'…'}</b></span>`}</div>`;
   const f=$('bFeed');
   if(f){const list=B.chat.filter(e=>feedVisible(e,role));
     f.innerHTML=`<p class="lbl">${role==='kor'?'Duydukların':role==='sagir'?'Gördüğün işaretler':role==='dilsiz'?'Duydukların':'Konuşmalar'}</p>`+(list.length?list.map(e=>`<div class="fl r-${e.r}${e.k==='sign'?' sign':''}"><b>${ROLE[e.r]}${pname(e.r)?' ('+pname(e.r)+')':''}${e.k==='sign'?' işaret yaptı':''}:</b> ${e.k==='sign'?signArt(e.x,'sm'):''}<span>${esc(e.x)}</span></div>`).join(''):'<p class="empty">Henüz bir şey yok.</p>');
     f.scrollTop=f.scrollHeight}
   const ps=bOnline()?['kor','sagir','dilsiz'].map(r=>`<span class="chip${r===role?' p on':''}" style="--pc:var(--near)">${ROLE[r]}: <b>${pname(r)||'—'}</b></span>`).join(''):'';
-  $('bInfo').innerHTML=(TESTER?`<div class="tbar"><span>🔓 Tester · rolü değiştir:</span>${[['','Normal'],['kor','Kör'],['sagir','Sağır'],['dilsiz','Dilsiz'],['all','Hepsi']].map(([r,l])=>`<button class="${bTestRole===r?'on':''}" data-trole="${r}">${l}</button>`).join('')}</div>`:'')+`<span class="chip">Rolün <b>${ROLE[role]}</b></span>${role==='kor'?'':`<span class="chip">Süre <b>${mmss(B.left)}</b></span>`}<span class="chip">Hata <b>${B.str}/3</b></span>${ps}`;
+  {const bi=$('bInfo');if(!bi.querySelector('#bChips'))bi.innerHTML='<div id="bTop" style="display:contents"></div><div id="bChips" style="display:contents"></div><div id="bLvs" style="display:contents"></div>';
+  const setH=(id,h)=>{const el=$(id);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
+  setH('bTop',(TESTER?`<div class="tbar"><span>🔓 Tester · rolü değiştir:</span>${[['','Normal'],['kor','Kör'],['sagir','Sağır'],['dilsiz','Dilsiz'],['all','Hepsi']].map(([r,l])=>`<button class="${bTestRole===r?'on':''}" data-trole="${r}">${l}</button>`).join('')}</div>`:''));setH('bChips',`<span class="chip">Rolün <b>${ROLE[role]}</b></span>${role==='kor'?'':`<span class="chip">Süre <b>${mmss(B.left)}</b></span>`}<span class="chip">Seviye <b>${B.lv||1}</b></span><span class="chip">Hata <b>${B.str}/${B.max||3}</b></span>${ps}`);setH('bLvs',(bOnline()?'':`<div class="lvbar"><span>Seviye seç:</span>${Array.from({length:BMAX},(_,i)=>i+1).map(l=>{const lock=!TESTER&&l>(S.bombLv||1);return`<button class="${l===(B.lv||1)?'on':''}" data-blv="${l}"${lock?' disabled':''}>${lock?'🔒':l}</button>`}).join('')}</div>`));}
   // efektler
   const last=B.chat.length?B.chat[B.chat.length-1].i:0,deaf=role==='sagir';
   if(bPrev){
@@ -1695,16 +1718,16 @@ function renderBomb(){
     if(last>bPrev.n){const e=B.chat[B.chat.length-1];if(e.k==='sign'&&e.r===role)showHand(e.x,'Gösterdiğin');if(feedVisible(e,role)&&e.r!==role){if(e.k==='sign')showHand(e.x,'Dilsiz gösteriyor');else if(!deaf)sfx('pop')}}
     if(B.res&&!bPrev.res){
       if(B.res==='boom'){const s=$('bmbScr');s.classList.remove('kaboom');void s.offsetWidth;s.classList.add('kaboom');if(!deaf)boomSound();fxSplash('BUM!','#ff5a3c')}
-      else{confetti();if(!deaf)sfx('win');fxSplash('ÇÖZÜLDÜ!','#22b455');const c=bOnline()?80:40;S.coins+=c;save();updCoins();toast(`+${c} puan`)}
+      else{confetti();if(!deaf)sfx('win');fxSplash('ÇÖZÜLDÜ!','#22b455');const c=(bOnline()?80:40)+((B.lv||1)-1)*15;S.coins+=c;if(!bOnline()&&(B.lv||1)>=(S.bombLv||1))S.bombLv=Math.min(BMAX,(B.lv||1)+1);save();updCoins();toast(`+${c} puan`)}
     }
   }
   bPrev={str:B.str,res:B.res,n:last};
-  $('bRes').innerHTML=B.res?`<div class="bres ${B.res}"><h2>${B.res==='win'?'Bomba çözüldü!':'BUM! Bomba patladı.'}</h2><p>${B.res==='win'?`${mmss(B.left)} kala başardınız.`:`Doğrusu: ${wireAns(B.w.c,B.w.p)+1}. kablo · düğmeye ${BT[B.d.c][B.d.n-1]} kez · şifre ${keyOrder(B.k).map(s=>SYM[s][1]).join(' → ')}`}</p><div class="row2">${bOnline()?(ON.host?'<button class="btn main" data-act="bNew">Yeni bomba</button><button class="btn" data-act="olLobby">Lobi</button>':'<span>Oda sahibi yeni bomba başlatabilir.</span>'):'<button class="btn main" data-act="bNew">Yeni bomba</button>'}</div></div>`:'';
+  $('bRes').innerHTML=B.res?`<div class="bres ${B.res}"><h2>${B.res==='win'?'Bomba çözüldü!':'BUM! Bomba patladı.'}</h2><p>${B.res==='win'?`${mmss(B.left)} kala başardınız.`:`Doğrusu: ${wireAns(B.w.c,B.w.p)+1}. kablo · düğmeye ${BT[B.d.c][B.d.n-1]} kez · şifre ${keyOrder(B.k).map(s=>SYM[s][1]).join(' → ')}`}</p><div class="row2">${(()=>{const nx=B.res==='win'&&(B.lv||1)<BMAX?`<button class="btn main" data-act="bNext">Seviye ${(B.lv||1)+1} →</button>`:'';const again=`<button class="btn${nx?'':' main'}" data-act="bNew">${B.res==='win'?'Bu seviyeyi tekrar':'Tekrar dene'}</button>`;return bOnline()?(ON.host?nx+again+'<button class="btn" data-act="olLobby">Lobi</button>':'<span>Oda sahibi yeni bomba başlatabilir.</span>'):nx+again})()}</div></div>`:'';
 }
 /* online, oda sahibi */
-function bHostNew(){
+function bHostNew(lv){if(lv)ON.st.cfg.lv=lv;
   const st=ON.st;if(st.players.length<3&&!TESTER){toast('Bu oyun için 3 kişi gerekiyor.');return}
-  const B=bombNew(),pick=st.cfg.pick||{},ro={},used=new Set(),RL=['kor','sagir','dilsiz'];
+  const B=bombNew(st.cfg.lv||1),pick=st.cfg.pick||{},ro={},used=new Set(),RL=['kor','sagir','dilsiz'];
   for(const r of RL){const i=st.players.findIndex(p=>p.k===pick[r]);if(i>=0&&!used.has(i)){ro[r]=i;used.add(i)}}
   const free=shuffle(st.players.map((p,i)=>i).filter(i=>!used.has(i)));
   for(const r of RL)if(ro[r]==null)ro[r]=free.length?free.shift():0; // tester: eksik roller oda sahibinde
@@ -1722,7 +1745,7 @@ function pickRole(pi,r){
 }
 function bHostApply(pi,a){const B=ON.st.b;if(!B||!B.ro)return;const role=pi===0&&TESTER&&bTestRole?(bTestRole==='izle'?'':bTestRole):Object.keys(B.ro).find(r=>B.ro[r]===pi);if(role&&bApply(B,role,a))pushSt()}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-bw],[data-bp],[data-bs],[data-bk],[data-bl],[data-bsign],[data-stab],[data-prole],[data-act=bNew]');if(!t)return;
+  const t=e.target.closest('[data-bw],[data-bp],[data-bs],[data-bk],[data-bl],[data-bsign],[data-stab],[data-prole],[data-blv],[data-act=bNew],[data-act=bNext]');if(!t)return;
   const d=t.dataset;
   if(d.stab){bSignTab=d.stab;if($('bSigns'))$('bSigns').innerHTML=signsPad();return}
   if(d.prole){olAct({t:'prole',r:d.prole});return}
@@ -1732,11 +1755,16 @@ document.addEventListener('click',e=>{
   else if(d.bk!=null)bAct({t:'bk',s:+d.bk});
   else if(d.bl)playBomb(d.bl,curB());
   else if(d.bsign){bAct({t:'sign',x:d.bsign});t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap')}
-  else if(d.act==='bNew'){if(bOnline()){if(ON.host)bHostNew()}else startBomb()}
+  else if(d.blv){if(!bOnline())startBomb(+d.blv)}
+  else if(d.act==='bNew'||d.act==='bNext'){const B=curB(),lv=Math.min(BMAX,((B&&B.lv)||1)+(d.act==='bNext'?1:0));if(bOnline()){if(ON.host)bHostNew(lv)}else startBomb(lv)}
 });
 document.addEventListener('submit',e=>{if(e.target.id==='bTalk'){e.preventDefault();const i=$('bSay');const x=i.value.trim();if(x){bAct({t:'say',x});i.value=''}}});
 
 
+/* bombayı parmakla/fareyle eğ */
+document.addEventListener('pointermove',e=>{if(curScr!=='bmbScr')return;const w=$('bBomb');if(!w)return;const r=w.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){w.style.setProperty('--ry','0deg');w.style.setProperty('--rx','0deg');return}
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.setProperty('--ry',(x*14).toFixed(2)+'deg');w.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');w.style.setProperty('--gx',((x+.5)*100).toFixed(0)+'%')});
 /* ================= TESTER HESABI ================= */
 let TESTER=localStorage.getItem('sezan-tester')==='1',bTestRole='';
 const TKEYS=['1k6a222','1nu98bd','1e9lixb'];
