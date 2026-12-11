@@ -439,6 +439,51 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .lvbar button{min-width:36px;border:0;border-radius:9px;padding:6px 8px;font:700 14px Rubik,sans-serif;background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer}
 .lvbar button.on{background:var(--near);color:#2a1c00}.lvbar button:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){.b3d{animation:none}}
+
+/* --- masa sahnesi, kitap, ampul, ok düğmeleri, ses --- */
+.scene3d{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.45);background:#2b2350}
+.scene3d .pp.me{filter:drop-shadow(0 0 10px rgba(255,211,77,.9))}
+.scene3d .lglow{animation:lglow 1.6s ease-in-out infinite alternate}
+@keyframes lglow{to{opacity:.55}}
+.sbub{background:#fff;color:#1a1a2e;border-radius:14px;padding:6px 10px;font:700 13px/1.25 Rubik,sans-serif;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.35);overflow:hidden;max-height:62px}
+.sbub.sign{background:#ffd34d;padding:4px;display:grid;place-items:center;height:86px}
+.sart.sm2{height:72px}.sart.sm2 .gem{font-size:54px}
+.blind{background:#000;border-radius:20px;padding:16px;display:grid;gap:8px;justify-items:center;text-align:center;box-shadow:inset 0 0 0 2px #222}
+.blind p{margin:0;color:#bbb}
+.b3d.gray .bomb{filter:grayscale(1) contrast(1.1)}
+.blamp{display:flex;align-items:center;gap:6px;font:700 13px Rubik,sans-serif;color:#eee}
+.blamp i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lc) 45%,color-mix(in srgb,var(--lc) 60%,#000));box-shadow:0 0 18px var(--lc),0 0 40px var(--lc);animation:lglow 1.4s ease-in-out infinite alternate}
+.blamp.off i{background:radial-gradient(circle at 35% 30%,#ddd,#666 50%,#333);box-shadow:none;animation:none}
+.apad{display:grid;justify-items:center;gap:10px}
+.aplate{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:10px;background:linear-gradient(#f7f1e1,#ddd3ba);color:#222;box-shadow:0 3px 0 #9c937c}
+.aplate b{font-size:26px;line-height:1}.aplate small{font-weight:700}
+.across{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}
+.ak{border:0;border-radius:12px;font-size:28px;font-weight:900;color:#1a1a1a;cursor:pointer;background:linear-gradient(#f2f2f2,#bdbdbd);box-shadow:0 2px 0 #8c8c8c,0 5px 0 #6c6c6c,0 9px 10px rgba(0,0,0,.45);transition:transform .07s,box-shadow .07s;touch-action:manipulation}
+.ak:not(:disabled):active{transform:translateY(5px);box-shadow:0 1px 0 #6c6c6c,0 3px 6px rgba(0,0,0,.4)}
+.ak:disabled{opacity:.6;cursor:default}
+.ak-U{grid-area:1/2}.ak-L{grid-area:2/1}.ak-R{grid-area:2/3}.ak-D{grid-area:3/2}
+.aprog{display:flex;gap:6px}.aprog i{width:14px;height:14px;border-radius:50%;background:#2b2f38;box-shadow:inset 0 0 0 2px #555}.aprog i.on{background:#22e06b;box-shadow:0 0 8px #22e06b}
+.book3d{display:grid;gap:10px}
+.book{position:relative;height:min(470px,110vw);perspective:1600px;border-radius:6px 16px 16px 6px;background:#5a3a1d;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 6px 0 0 #3e2612;touch-action:pan-y}
+.bpage{position:absolute;inset:8px 8px 8px 14px;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.bpage.flipped{transform:rotateY(-178deg)}
+.bpf,.bpb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 12px 12px 2px}
+.bpf{background:linear-gradient(90deg,#d9cba5,#f6eedb 6%,#fbf6ea);color:#2a1d0e;padding:16px 18px 30px;overflow:auto;box-shadow:inset -10px 0 20px rgba(0,0,0,.08)}
+.bpb{background:linear-gradient(270deg,#d9cba5,#efe5cd);transform:rotateY(180deg)}
+.bpf h3{margin:0 0 8px;font:22px 'Archivo Black',sans-serif}.bpf p{margin:0 0 10px;font-size:15px}
+.bpf .mtab{width:100%;border-collapse:collapse;font-size:15px}.bpf .mtab th,.bpf .mtab td{border:1px solid #c9b88e;padding:6px 4px;text-align:center}.bpf .mtab th{background:#eadfc2}
+.bpf .arw{font-size:18px;letter-spacing:2px;font-weight:900}
+.ldot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--lc);margin-right:5px;vertical-align:-1px;box-shadow:0 0 6px var(--lc)}
+.bhint{color:#7a6438;font-size:13px!important}
+.pno{position:absolute;right:14px;bottom:8px;font-size:12px;color:#8a7650}
+.bnav{display:flex;justify-content:space-between;align-items:center;gap:8px}.bnav span{color:var(--mute);font-weight:700;font-size:14px}
+.vcbox{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:45;display:grid;gap:6px;justify-items:start;max-width:min(70vw,300px)}
+.vcn{margin:0;padding:4px 10px;border-radius:10px;background:rgba(10,14,40,.85);font-size:13px;font-weight:700}
+.vcb{border:0;border-radius:999px;padding:12px 18px;font:700 15px Rubik,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(160deg,#2c3a8c,#18215a);box-shadow:0 4px 0 #0a0e2c,0 10px 18px rgba(0,0,0,.45),0 0 0 calc(var(--lv,0)*10px) rgba(255,90,60,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vcb.live{background:linear-gradient(160deg,#ff5a3c,#b8261a);box-shadow:0 4px 0 #6a1208,0 10px 18px rgba(0,0,0,.45),0 0 0 calc(4px + var(--lv,0)*12px) rgba(255,90,60,.35)}
+.vcb:disabled{opacity:.7;cursor:default}
+body:has(#vcBox:not([hidden])) .scr{padding-bottom:96px}
+.blind{grid-template-columns:auto 1fr;text-align:left;align-items:center;padding:12px 14px}.blind .lmk svg{width:64px}
 #modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,12,.62);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
 .sheet{background:#101a5c;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:88dvh;overflow:auto;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -490,7 +535,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
     </div>
     <div class="gcard" style="--i:3;--a1:#ff5a3c;--a2:#3a1020">
       <div class="art mart" id="monkArt"></div>
-      <h2>Kör Sağır Dilsiz</h2><p>3 kişilik bomba çözme. Kör sesleri duyar, Sağır bombayı görür, Dilsiz kural kitabını okur ama sadece işaret yapabilir.</p>
+      <h2>Kör Sağır Dilsiz</h2><p>3 kişi masada bomba çözer. Kör bombayı siyah-beyaz görür ve keser, Sağır ampulü ve Dilsiz'in ellerini görür, Dilsiz kitabı okuyup elleriyle gösterir.</p>
       <div class="tags"><span>3 kişi</span><span>Online</span><span>Takım</span></div>
       <div class="row2"><button class="btn go" data-ol="open">Online oyna</button><button class="btn" data-start="bomba">Tek başına dene</button></div>
     </div>
@@ -986,13 +1031,14 @@ let RM=null,RMstate='wait',ON=null;
 /* kendi sunucumuzda (Render vb.) çalışırken WebSocket odası */
 function wsRooms(){
   return{join:name=>new Promise((res,rej)=>{
-    const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
-    let me=null,mine={},others={},hs=[],errs=[],ok=false,closed=false;
+    const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');ws.binaryType='arraybuffer';
+    let me=null,mine={},others={},hs=[],errs=[],ahs=[],ok=false,closed=false;
     const snap=()=>[{peer:me,sameTab:true,isMe:true,presence:mine},...Object.entries(others).map(([k,v])=>({peer:k,sameTab:false,isMe:false,presence:v}))];
     const fire=()=>{const ps=snap();hs.forEach(h=>{try{h({peers:ps})}catch(e){}})};
     const ping=setInterval(()=>{if(ws.readyState===1)ws.send('{"t":"ping"}')},25000);
     ws.onopen=()=>ws.send(JSON.stringify({t:'join',room:name}));
-    ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+    ws.onmessage=e=>{if(e.data instanceof ArrayBuffer){const u=new Uint8Array(e.data),l=u[0],peer=new TextDecoder().decode(u.subarray(1,1+l)),au=u.subarray(1+l);ahs.forEach(h=>{try{h(peer,au)}catch(x){}});return}
+      let m;try{m=JSON.parse(e.data)}catch(x){return}
       if(m.t==='hi'){me=m.me;others=m.peers||{};ok=true;res(room);fire()}
       else if(m.t==='p'){others[m.peer]=m.pr;fire()}
       else if(m.t==='bye'){delete others[m.peer];fire()}};
@@ -1002,7 +1048,8 @@ function wsRooms(){
       presence:async patch=>{mine=Object.assign({},mine,JSON.parse(JSON.stringify(patch)));if(ws.readyState===1)ws.send(JSON.stringify({t:'p',patch}));fire()},
       peers:snap,
       onPeers:(h,onErr)=>{hs.push(h);if(onErr)errs.push(onErr);setTimeout(()=>h({peers:snap()}),0);return()=>{hs=hs.filter(x=>x!==h);errs=errs.filter(x=>x!==onErr)}},
-      leave:async()=>{closed=true;try{ws.close()}catch(e){}},connected:()=>ws.readyState===1};
+      leave:async()=>{closed=true;try{ws.close()}catch(e){}},connected:()=>ws.readyState===1,
+      audioOut:u8=>{if(ws.readyState===1&&ws.bufferedAmount<64000)ws.send(u8)},onAudio:h=>{ahs.push(h);return()=>{ahs=ahs.filter(x=>x!==h)}}};
   })};
 }
 (async()=>{try{RM=await claude.use('room')}catch(e){RM=null}
@@ -1035,12 +1082,12 @@ async function olEnter(code,host){
   ON={code,host,nr,me:null,hostPeer:null,st:null,seen:{},acts:[],actId:0,cur:[],key:'',mkey:'',revealed:0,turnSeen:'',endShown:false,status:'',unsub:[]};
   nr.presence({p:{n:S.olName,h:host?1:0},acts:[],ty:''}).catch(()=>{});
   if(host){ON.st={g:'lobby',seq:0,players:[{k:'H',n:S.olName,s:0}],turn:0,cfg:{game:'word',rounds:5,n:5,size:'orta',seats:4}};pushSt()}
-  ON.unsub.push(nr.onPeers(onOlPeers,()=>olStatus('Bağlantı koptu.')));
+  ON.unsub.push(nr.onPeers(onOlPeers,()=>olStatus('Bağlantı koptu.')));if(VC.mode!=='kapali')vcAttach();
   if(!host)setTimeout(()=>{if(ON&&!ON.st)olStatus('Bu kodda açık oda bulunamadı. Kodu kontrol et; arkadaşın odada beklemeli.')},7000);
   renderLobby();
 }
 function olLeave(){
-  if(!ON)return;const o=ON;ON=null;clearInterval(o.bi);clearTimeout(o.bt);
+  if(!ON)return;vcStop();const o=ON;ON=null;clearInterval(o.bi);clearTimeout(o.bt);
   o.unsub.forEach(u=>{try{u()}catch(e){}});o.nr.leave().catch(()=>{});
   closeModal();
 }
@@ -1245,7 +1292,7 @@ function renderLobby(){
   const c=st&&st.cfg,seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-olc="${k}:${v}" aria-pressed="${c[k]==v}"${ON.host?'':' disabled'}>${l}</button>`).join('')}</div>`;
   b.innerHTML=`<div style="text-align:center;display:grid;gap:6px"><span style="color:var(--mute)">Oda kodu</span><div class="bigcode">${esc(ON.code)}</div><div><button class="btn sm" data-ol="copy">Kodu kopyala</button></div></div>
   ${st?`<label>Oyuncular (${st.players.length}/4)</label><div class="rank">${players}</div>
-  <label>Oyun</label>${seg('game',[['word','Harfiyen'],['besl','Beşlik'],['mem','Hafıza'],['tek','Tek Kart'],['bomba','Kör Sağır Dilsiz']])}
+  ${vcLobbyHTML()}<label>Oyun</label>${seg('game',[['word','Harfiyen'],['besl','Beşlik'],['mem','Hafıza'],['tek','Tek Kart'],['bomba','Kör Sağır Dilsiz']])}
   ${c.game==='bomba'?roleLobby(st):c.game==='tek'?`<label>Masadaki kişi (boş yerlere bot oturur)</label>${seg('seats',[[2,'2'],[3,'3'],[4,'4']])}`:c.game==='besl'?`<label>Kelime sayısı</label>${seg('rounds',[[3,'3'],[5,'5'],[10,'10']])}`:c.game==='word'?`<label>Kelime sayısı</label>${seg('rounds',[[3,'3'],[5,'5'],[10,'10']])}<label>Harf sayısı</label>${seg('n',[[4,'4 harf'],[5,'5 harf'],[6,'6 harf']])}`:`<label>Zorluk</label>${seg('size',Object.entries(SIZES).map(([k,v])=>[k,v.l]))}`}
   ${ON.host?`<button class="btn go" data-ol="start"${!TESTER&&st.players.length<(c.game==='tek'?1:c.game==='bomba'?3:2)?' disabled':''}>${!TESTER&&st.players.length<(c.game==='tek'?1:c.game==='bomba'?3:2)?(c.game==='bomba'?'3 kişi gerekiyor…':'Arkadaşın bekleniyor…'):'Oyunu başlat'}</button>`:'<p style="margin:0;color:var(--mute)">Oda sahibinin oyunu başlatması bekleniyor…</p>'}`
   :'<p style="margin:0;color:var(--mute)">Odaya bağlanılıyor…</p>'}
@@ -1256,8 +1303,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-ol],[data-olc],[data-act^=ol]');if(!t)return;
   const d=t.dataset;
   if(d.ol==='open')openOnline();
-  else if(d.ol==='create')olEnter(genCode(),true);
-  else if(d.ol==='join')olEnter($('olCode').value,false);
+  else if(d.ol==='create'){vcCtx();olEnter(genCode(),true)}
+  else if(d.ol==='join'){vcCtx();olEnter($('olCode').value,false)}
   else if(d.ol==='start')olStart();
   else if(d.ol==='leave'){olLeave();renderLobby()}
   else if(d.ol==='copy'){const c=ON&&ON.code;if(c&&navigator.clipboard)navigator.clipboard.writeText(c).then(()=>toast('Kod kopyalandı: '+c),()=>toast('Kod: '+c));else if(c)toast('Kod: '+c)}
@@ -1551,25 +1598,59 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= KÖR SAĞIR DİLSİZ (BOMBA) ================= */
-const SYM=[['★','Yıldız'],['☾','Ay'],['♥','Kalp'],['♣','Yonca'],['✿','Çiçek'],['▲','Üçgen'],['●','Daire'],['✚','Artı'],['◆','Elmas'],['☀','Güneş'],['♪','Nota'],['✖','Çarpı']];
-const KORD={up:[0,2,5,1,7,10,6,8,4,9,3,11],down:[9,6,0,11,3,5,2,7,8,1,10,4],flat:[10,4,8,0,1,11,9,5,6,3,2,7]};
-const KNAME={up:'Yükselen melodi',down:'Alçalan melodi',flat:'Hep aynı nota'};
+/* Kör: sadece bombayı görür (siyah-beyaz), kabloyu keser, düğmelere basar. Herkesi duyar.
+   Sağır: masayı, ampulün rengini ve Dilsiz'in ellerini görür. Kimseyi duymaz. Konuşur.
+   Dilsiz: kitabı okur. Kör'ü ve Sağır'ı duyar. Konuşamaz, elleriyle işaret yapar (sadece Sağır görür). */
+const LAMP={r:['Kırmızı','#ff3b30'],b:['Mavi','#2f7bff'],g:['Yeşil','#22d36b'],y:['Sarı','#ffd21f']};
+const LKEYS=Object.keys(LAMP);
+const WT={r:{3:2,4:4,5:1,6:3},b:{3:3,4:1,5:5,6:2},g:{3:1,4:3,5:2,6:6},y:{3:2,4:2,5:4,6:5}};
+const ASYM={s:['★','Yıldız'],c:['●','Daire'],t:['▲','Üçgen'],q:['■','Kare']};
+const ASKEYS=Object.keys(ASYM);
+const AT={r:{s:'UURL',c:'LDRU',t:'RRDL',q:'DULR'},b:{s:'LRUD',c:'UDDR',t:'DLLU',q:'RUDL'},g:{s:'DDUR',c:'RLUU',t:'ULRD',q:'LLDR'},y:{s:'RDUL',c:'DRLL',t:'LUUR',q:'UDRL'}};
+const ARR={U:['↑','Yukarı'],D:['↓','Aşağı'],L:['←','Sol'],R:['→','Sağ']};
 const WC={r:'Kırmızı',b:'Mavi',y:'Sarı',w:'Beyaz',k:'Siyah'};
-const cntc=(w,c)=>w.filter(x=>x===c).length;
-const WR={
-  A:{snd:'kısa – kısa – uzun',r:[['Hiç kırmızı kablo yoksa','2. kabloyu kes',w=>!w.includes('r')?1:-1],['Son kablo beyazsa','son kabloyu kes',w=>w[w.length-1]==='w'?w.length-1:-1],['Birden fazla mavi kablo varsa','en sondaki maviyi kes',w=>cntc(w,'b')>1?w.lastIndexOf('b'):-1],['Hiçbiri uymuyorsa','son kabloyu kes',w=>w.length-1]]},
-  B:{snd:'uzun – kısa',r:[['Hiç sarı kablo yoksa','1. kabloyu kes',w=>!w.includes('y')?0:-1],['Birden fazla kırmızı kablo varsa','en sondaki kırmızıyı kes',w=>cntc(w,'r')>1?w.lastIndexOf('r'):-1],['İlk kablo siyahsa','3. kabloyu kes',w=>w[0]==='k'?2:-1],['Hiçbiri uymuyorsa','2. kabloyu kes',w=>1]]},
-  C:{snd:'kısa – kısa – kısa',r:[['Son kablo siyahsa','4. kabloyu kes',w=>w[w.length-1]==='k'?3:-1],['Tam olarak bir sarı kablo varsa','o sarıyı kes',w=>cntc(w,'y')===1?w.indexOf('y'):-1],['Hem mavi hem kırmızı kablo varsa','1. kabloyu kes',w=>w.includes('b')&&w.includes('r')?0:-1],['Hiçbiri uymuyorsa','3. kabloyu kes',w=>2]]}
-};
-const wireAns=(w,p)=>{for(const r of WR[p].r){const x=r[2](w);if(x>=0)return x}return 0};
-const BT={r:[3,1,4,2],b:[2,4,1,3],y:[1,3,2,4],w:[4,2,3,1]};
-const keyOrder=k=>k.s.slice().sort((a,b)=>KORD[k.m].indexOf(a)-KORD[k.m].indexOf(b));
-const SIGNS={'Sayı':['0','1','2','3','4','5','6'],'Hareket':['Evet','Hayır','Anlamadım','Bekle','Kes','Bas','Tamam\'a bas','Tekrar söyle'],'Renk':['Kırmızı','Mavi','Sarı','Beyaz','Siyah'],'Sembol':SYM.map(s=>s[1])};
-const GEST={'Evet':'👍','Hayır':'👎','Anlamadım':'🤷','Bekle':'✋','Kes':'✂️','Bas':'👇','Tamam\'a bas':'👌','Tekrar söyle':'🔁'};
-const CNAME={'Kırmızı':'r','Mavi':'b','Sarı':'y','Beyaz':'w','Siyah':'k'};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+// seviyeler: süre (sn), hata hakkı, modüller (w kablo, a ok düğmeleri), ok sayısı, kablo sayısı
+const BLV=[null,
+  {t:300,s:3,m:'w',n:0,w:[3,4]},{t:300,s:3,m:'wa',n:3,w:[3,5]},{t:270,s:3,m:'wa',n:4,w:[3,6]},{t:240,s:2,m:'wa',n:4,w:[4,6]},
+  {t:210,s:2,m:'wa',n:4,w:[4,6]},{t:180,s:2,m:'wa',n:4,w:[5,6]},{t:150,s:2,m:'wa',n:4,w:[5,6]},{t:120,s:1,m:'wa',n:4,w:[6,6]}];
+const BMAX=BLV.length-1;
+function bombNew(lv){
+  lv=Math.max(1,Math.min(BMAX,lv||1));const L=BLV[lv];
+  const n=L.w[0]+Math.floor(Math.random()*(L.w[1]-L.w[0]+1));
+  const B={id:Math.random().toString(36).slice(2,7),lv,left:L.t,max:L.s,str:0,res:'',lc:rnd(LKEYS),
+    w:{c:Array.from({length:n},()=>rnd('rbywk')),cut:[],done:0},
+    a:{on:L.m.includes('a')?1:0,s:rnd(ASKEYS),n:L.n,pr:[],done:L.m.includes('a')?0:1},
+    chat:[],cid:0,ro:null};
+  return B;
+}
+const wireAns=B=>WT[B.lc][B.w.c.length]-1;
+const arrAns=B=>[...AT[B.lc][B.a.s]].slice(0,B.a.n);
+function bStrike(B){B.str++;if(B.str>=(B.max||3))B.res='boom'}
+function lampChange(B){const o=B.lc;let c=o;while(c===o)c=rnd(LKEYS);B.lc=c}
+function bApply(B,role,a){
+  if(!B||B.res)return false;
+  const hands=role==='kor'||role==='all';
+  if(a.t==='bw'){const i=+a.i;if(!hands||B.w.done||B.w.cut.includes(i)||!(i>=0&&i<B.w.c.length))return false;B.w.cut.push(i);
+    if(i===wireAns(B)){B.w.done=1;if(!B.a.done)lampChange(B)}else bStrike(B)}
+  else if(a.t==='ba'){const d=String(a.d);if(!hands||!B.a.on||B.a.done||!ARR[d])return false;const exp=arrAns(B)[B.a.pr.length];
+    if(d===exp){B.a.pr.push(d);if(B.a.pr.length>=B.a.n){B.a.done=1;if(!B.w.done)lampChange(B)}}else{bStrike(B);B.a.pr=[]}}
+  else if(a.t==='say'){if(role!=='kor'&&role!=='sagir'&&role!=='all')return false;const x=String(a.x||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,80);if(!x)return false;B.chat.push({i:++B.cid,r:role==='all'?'sagir':role,k:'say',x})}
+  else if(a.t==='sign'){if(role!=='dilsiz'&&role!=='all')return false;if(!ALLSIGNS.has(a.x))return false;B.chat.push({i:++B.cid,r:'dilsiz',k:'sign',x:a.x})}
+  else return false;
+  B.chat=B.chat.slice(-14);
+  if(B.w.done&&B.a.done)B.res='win';
+  return true;
+}
+function boomSound(){if(!ac())return;const t=AC.currentTime+.02;N({t,d:1.8,v:.9,ft:'lowpass',ff:900,ff2:60,q:.7});T({f:90,f2:30,t,d:1.2,v:.9})}
+
+/* ---- el işaretleri ---- */
+const SIGNS={'Sayı':['0','1','2','3','4','5','6'],'Yön':['Yukarı','Aşağı','Sol','Sağ'],'Hareket':['Evet','Hayır','Anlamadım','Bekle','Kes','Bas','Tekrar söyle','Bitti']};
+const ALLSIGNS=new Set(Object.values(SIGNS).flat());
+const GEST={'Evet':'👍','Hayır':'👎','Anlamadım':'🤷','Bekle':'✋','Kes':'✂️','Bas':'👊','Tekrar söyle':'🔁','Bitti':'👌','Yukarı':'👆','Aşağı':'👇','Sol':'👈','Sağ':'👉'};
 let HID=0;
 function handSVG(n){
-  const id='hg'+(++HID),up=[n>=1,n>=2,n>=3,n>=4],F=[[24,40],[38,47],[52,43],[66,33]];
+  const id='hgr',up=[n>=1,n>=2,n>=3,n>=4],F=[[24,40],[38,47],[52,43],[66,33]];
   const sk=`fill="url(#${id})" stroke="#a8622f" stroke-width="1.8"`;
   const raised=F.map(([x,L],i)=>up[i]?`<rect x="${x}" y="${58-L}" width="13" height="${L+10}" rx="6.5" ${sk}/><rect x="${x+3}" y="${61-L}" width="7" height="9" rx="3.5" fill="#fff" opacity=".6"/>`:'').join('');
   const curled=F.map(([x],i)=>up[i]?'':`<rect x="${x}" y="50" width="13" height="16" rx="6.5" ${sk}/><path d="M${x+3} 58h7" stroke="#a8622f" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`).join('');
@@ -1583,63 +1664,23 @@ function signArt(x,cls){
   let inner;
   if(/^[0-6]$/.test(x)){const n=+x;inner=n>5?handSVG(5)+handSVG(n-5):handSVG(n)}
   else if(GEST[x])inner=`<span class="gem">${GEST[x]}</span>`;
-  else if(CNAME[x])inner=`<span class="cball" style="--c:var(--w-${CNAME[x]})"></span>`;
-  else{const s=SYM.find(q=>q[1]===x);inner=s?`<span class="stile">${s[0]}</span>`:`<span class="gem">${esc(x)}</span>`}
+  else inner=`<span class="gem">${esc(x)}</span>`;
   return`<span class="sart${cls?' '+cls:''}">${inner}</span>`;
 }
 let bSignTab='Sayı';
 function signsPad(){return`<div class="stabs">${Object.keys(SIGNS).map(g=>`<button class="${g===bSignTab?'on':''}" data-stab="${g}">${g}</button>`).join('')}</div><div class="sgrid">${SIGNS[bSignTab].map(x=>`<button class="scard" data-bsign="${esc(x)}">${signArt(x)}<small>${esc(x)}</small></button>`).join('')}</div>`}
 let bHandT=0;
 function showHand(x,who){const h=$('bHand');if(!h)return;h.hidden=false;h.innerHTML=`<p>${who}</p>${signArt(x,'big')}<b>${esc(x)}</b>`;h.classList.remove('pop','mini');void h.offsetWidth;h.classList.add('pop');clearTimeout(bHandT);bHandT=setTimeout(()=>h.classList.add('mini'),3500)}
-const ALLSIGNS=new Set(Object.values(SIGNS).flat());
+
+/* ---- roller ---- */
 const ROLE={kor:'Kör',sagir:'Sağır',dilsiz:'Dilsiz',all:'Tek başına',izle:'İzleyici'};
 const ROLEPOSE={kor:'eyes',sagir:'ears',dilsiz:'mouth'};
 const ROLEINFO={
-  kor:'Bombayı <b>göremezsin</b>. Ama bombanın seslerini sadece sen duyarsın. Sesleri dinle ve <b>Dilsiz</b>\'e söyle. Sağır seni duyamaz. Sağır\'ın söylediklerini duyarsın.',
-  sagir:'Bombayı sen görürsün ve kabloyu sen kesersin. Ama <b>duyamazsın</b>. Gördüğünü anlat; Kör ve Dilsiz seni duyar. Dilsiz sana <b>işaretle</b> ne yapacağını gösterir.',
-  dilsiz:'Bomba kural kitabı sende. Herkesi duyarsın ama <b>konuşamazsın</b>. Sadece işaret yapabilirsin ve işaretlerini sadece Sağır görür (Kör göremez).'
+  kor:'Gözlerin bağlı: <b>sadece bombayı</b> görürsün, o da <b>siyah-beyaz</b>. Ampulün rengini ve diğerlerini göremezsin. Kabloları <b>sen kesersin</b>, düğmelere <b>sen basarsın</b>. Kaç kablo olduğunu söyle; Sağır sana ne yapacağını söyleyecek.',
+  sagir:'Kulaklık takılı: <b>kimseyi duyamazsın</b>. Ama masayı, <b>ampulün rengini</b> ve <b>Dilsiz\'in ellerini</b> görürsün. Ampulün rengini söyle, Dilsiz\'in elleriyle gösterdiğini Kör\'e anlat.',
+  dilsiz:'<b>Kitap sende.</b> Kör\'ü ve Sağır\'ı duyarsın ama <b>konuşamazsın</b>. Ampul rengine ve kablo sayısına bakıp cevabı <b>elinle göster</b>. Ellerini sadece Sağır görür.'
 };
-// seviyeler: süre (sn), izin verilen hata, modüller, kablo sayısı
-const BLV=[null,
-  {t:300,s:3,m:'wd',w:[4,4]},{t:300,s:3,m:'wdk',w:[4,5]},{t:270,s:3,m:'wdk',w:[4,6]},{t:240,s:3,m:'wdk',w:[5,6]},
-  {t:210,s:2,m:'wdk',w:[5,6]},{t:180,s:2,m:'wdk',w:[6,6]},{t:150,s:2,m:'wdk',w:[6,6]},{t:120,s:1,m:'wdk',w:[6,6]}];
-const BMAX=BLV.length-1;
-function bombNew(lv){
-  lv=Math.max(1,Math.min(BMAX,lv||1));const L=BLV[lv];
-  const n=L.w[0]+Math.floor(Math.random()*(L.w[1]-L.w[0]+1)),c=Array.from({length:n},()=>'rbywk'[Math.floor(Math.random()*5)]);
-  const B=bombNew0(n,c);B.lv=lv;B.left=L.t;B.max=L.s;if(!L.m.includes('k')){B.k.done=1;B.k.off=1}return B;
-}
-function bombNew0(n,c){
-  return{id:Math.random().toString(36).slice(2,7),left:300,str:0,res:'',
-    w:{c,p:'ABC'[Math.floor(Math.random()*3)],cut:[],done:0},
-    d:{c:'rbyw'[Math.floor(Math.random()*4)],n:1+Math.floor(Math.random()*4),pr:0,done:0},
-    k:{s:shuffle([...Array(12).keys()]).slice(0,4),m:['up','down','flat'][Math.floor(Math.random()*3)],pr:[],done:0},
-    chat:[],cid:0,ro:null};
-}
-function bStrike(B){B.str++;if(B.str>=(B.max||3))B.res='boom'}
-function bApply(B,role,a){
-  if(!B||B.res)return false;
-  const hands=role==='sagir'||role==='all';
-  if(a.t==='bw'){const i=+a.i;if(!hands||B.w.done||B.w.cut.includes(i)||!(i>=0&&i<B.w.c.length))return false;B.w.cut.push(i);if(i===wireAns(B.w.c,B.w.p))B.w.done=1;else bStrike(B)}
-  else if(a.t==='bp'){if(!hands||B.d.done)return false;B.d.pr=Math.min(9,B.d.pr+1)}
-  else if(a.t==='bs'){if(!hands||B.d.done)return false;if(B.d.pr===BT[B.d.c][B.d.n-1])B.d.done=1;else{bStrike(B);B.d.pr=0}}
-  else if(a.t==='bk'){const s=+a.s;if(!hands||B.k.done||!B.k.s.includes(s)||B.k.pr.includes(s))return false;const exp=keyOrder(B.k)[B.k.pr.length];if(s===exp){B.k.pr.push(s);if(B.k.pr.length===4)B.k.done=1}else{bStrike(B);B.k.pr=[]}}
-  else if(a.t==='say'){if(role!=='kor'&&role!=='sagir')return false;const x=String(a.x||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,80);if(!x)return false;B.chat.push({i:++B.cid,r:role,k:'say',x})}
-  else if(a.t==='sign'){if(role!=='dilsiz'||!ALLSIGNS.has(a.x))return false;B.chat.push({i:++B.cid,r:role,k:'sign',x:a.x})}
-  else return false;
-  B.chat=B.chat.slice(-14);
-  if(B.w.done&&B.d.done&&B.k.done)B.res='win';
-  return true;
-}
-function playBomb(kind,B){
-  if(!ac()||!B)return;const t=AC.currentTime+.05;
-  if(kind==='w'){let s=0;({A:[.12,.12,.55],B:[.55,.12],C:[.12,.12,.12]})[B.w.p].forEach(d=>{T({w:'square',f:740,t:t+s,d,v:.12,hold:true,att:.005,rel:.02,lp:2200});s+=d+.2})}
-  else if(kind==='d'){T({f:300,t,d:.4,v:.3,hold:true,att:.01,rel:.05});for(let i=0;i<B.d.n;i++)T({w:'square',f:1000,t:t+.7+i*.4,d:.14,v:.12,hold:true,att:.005,rel:.02})}
-  else if(kind==='k'){const f=({up:[523,659,784,1046],down:[1046,784,659,523],flat:[659,659,659,659]})[B.k.m];f.forEach((x,i)=>T({w:'triangle',f:x,t:t+i*.42,d:.34,v:.3}))}
-}
-function boomSound(){if(!ac())return;const t=AC.currentTime+.02;N({t,d:1.8,v:.9,ft:'lowpass',ff:900,ff2:60,q:.7});T({f:90,f2:30,t,d:1.2,v:.9})}
-
-let BL=null,BI=null,bKey='',bPrev=null;
+let BL=null,BI=null,bKey='',bPrev=null,bPage=0;
 const bOnline=()=>!!(ON&&ON.st&&ON.st.g==='bomba');
 const curB=()=>bOnline()?ON.st.b:BL;
 function myRole(){if(TESTER&&bTestRole)return bTestRole;if(!bOnline())return'all';const B=ON.st.b,mi=myIdx();if(!B.ro)return'izle';return Object.keys(B.ro).find(r=>B.ro[r]===mi)||'izle'}
@@ -1647,36 +1688,8 @@ function startBomb(lv){
   clearInterval(BI);BL=bombNew(lv||S.bombLv||1);bKey='';bPrev=null;show('bmbScr');renderBomb();
   BI=setInterval(()=>{if(curScr!=='bmbScr'||bOnline()||!BL||BL.res)return;BL.left--;if(BL.left<=0){BL.left=0;BL.res='boom'}renderBomb()},1000);
 }
-function bAct(a){
-  if(bOnline()){olAct(a);return}
-  if(bApply(BL,myRole(),a))renderBomb();
-}
+function bAct(a){if(bOnline()){olAct(a);return}if(bApply(BL,myRole(),a))renderBomb()}
 const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-function bombPanel(B,inter){
-  const dis=x=>(!inter||x)?' disabled':'';
-  return`<div class="b3d"><div class="bomb${B.res==='boom'?' dead':''}${B.res==='win'?' won':''}"><div class="dyn"><i></i><i></i><i></i><i></i><span class="fuse"></span></div><div class="bhead"><div class="ledt">${mmss(B.left)}</div><div class="strk" aria-label="Hata ${B.str}/${B.max||3}">${Array.from({length:B.max||3},(_,i)=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div></div>
-  <div class="mods">
-   <div class="mod${B.w.done?' ok':''}"><div class="mt">Kablolar<i></i></div><div class="wires">${B.w.c.map((c,i)=>`<button class="wire${B.w.cut.includes(i)?' cut':''}" style="--wc:var(--w-${c})" data-bw="${i}"${dis(B.w.done||B.w.cut.includes(i))}><span>${i+1}</span><em></em><i></i><em></em></button>`).join('')}</div></div>
-   <div class="mod${B.d.done?' ok':''}"><div class="mt">Düğme<i></i></div><div class="dbox"><button class="bigb" style="--bc:var(--w-${B.d.c})" data-bp${dis(B.d.done)}>BAS</button><div class="dcnt">Basılan: <b>${B.d.pr}</b></div><button class="btn sm main" data-bs${dis(B.d.done)}>Tamam</button></div></div>
-   ${B.k.off?'':`<div class="mod${B.k.done?' ok':''}"><div class="mt">Şifre<i></i></div><div class="kps">${B.k.s.map(s=>`<button class="kp${B.k.pr.includes(s)?' on':''}" data-bk="${s}"${dis(B.k.done||B.k.pr.includes(s))}><b>${SYM[s][0]}</b><small>${SYM[s][1]}</small></button>`).join('')}</div></div>`}
-  </div><span class="glare"></span></div></div>`;
-}
-function manualHTML(){
-  return`<div class="manual"><h3>Bomba Kural Kitabı</h3>
-  <h4>1 · Kablolar</h4><p>Kör'ün duyduğu sese göre tabloyu seç. Kurallara sırayla bak, <b>ilk uyan</b> kuralı uygula. Kablolar yukarıdan aşağı 1, 2, 3… diye sayılır.</p>
-  ${Object.values(WR).map(x=>`<div class="mbox"><b>Ses: ${x.snd}</b><ol>${x.r.map(r=>`<li>${r[0]} → <b>${r[1]}</b></li>`).join('')}</ol></div>`).join('')}
-  <h4>2 · Düğme</h4><p>Kör kaç <b>kısa bip</b> duyduğunu söyler (baştaki kalın ton sayılmaz). Sağır düğmenin rengini söyler. Tablodaki sayı kadar <b>BAS</b>, sonra <b>Tamam</b>.</p>
-  <table class="mtab"><tr><th>Renk</th><th>1 bip</th><th>2 bip</th><th>3 bip</th><th>4 bip</th></tr>${Object.entries(BT).map(([c,v])=>`<tr><td>${WC[c]}</td>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>
-  <h4>3 · Şifre</h4><p>Kör melodinin yükseldiğini, alçaldığını ya da hep aynı kaldığını söyler. Sağır'daki 4 sembolü, aşağıdaki sırada <b>önce gelen önce</b> olacak şekilde bastır.</p>
-  ${Object.entries(KORD).map(([m,o])=>`<div class="mbox"><b>${KNAME[m]}</b><div class="mrow">${o.map(i=>`<span>${SYM[i][0]} ${SYM[i][1]}</span>`).join('')}</div></div>`).join('')}
-  </div>`;
-}
-function listenHTML(){return`<div class="listen"><div class="lmk">${monkeySVG('eyes')}</div><p>Gözlerin kapalı, bombayı göremiyorsun. Ama sesleri sadece sen duyuyorsun:</p><div class="row2"><button class="btn main" data-bl="w">Kablo sesi</button><button class="btn main" data-bl="d">Düğme sesi</button><button class="btn main" data-bl="k">Şifre sesi</button></div></div>`}
-function talkHTML(role){
-  if(role==='kor'||role==='sagir')return`<form class="talk" id="bTalk"><input class="inp" id="bSay" maxlength="80" autocomplete="off" placeholder="${role==='kor'?'Duyduğunu söyle (Dilsiz duyar)':'Gördüğünü anlat (Kör ve Dilsiz duyar)'}"><button class="btn go">Söyle</button></form>`;
-  if(role==='dilsiz')return`<div class="signs"><p class="lbl">Elinle işaret yap (sadece Sağır görür):</p><div id="bSigns">${signsPad()}</div></div>`;
-  return'';
-}
 function feedVisible(e,role){
   if(role==='all'||role==='izle')return true;
   if(role==='kor')return e.r==='kor'||(e.r==='sagir'&&e.k==='say');
@@ -1685,52 +1698,147 @@ function feedVisible(e,role){
   return false;
 }
 function pname(role){if(!bOnline())return'';const B=ON.st.b,i=B.ro&&B.ro[role],p=ON.st.players[i];return p?esc(clean(p.n)):''}
+
+/* ---- 3D masa sahnesi ---- */
+function personSVG(x,y,role,me,shirt){
+  const skin='url(#skn)',acc=role==='kor'
+    ?`<rect x="${x-27}" y="${y-12}" width="54" height="12" rx="5" fill="#111"/><path d="M${x+24} ${y-6}l14 8M${x+24} ${y-6}l12 -2" stroke="#111" stroke-width="5" stroke-linecap="round"/>`
+    :role==='sagir'
+    ?`<path d="M${x-27} ${y-4}a27 30 0 0 1 54 0" fill="none" stroke="#22283a" stroke-width="7"/><rect x="${x-35}" y="${y-12}" width="14" height="24" rx="6" fill="#ff5a3c" stroke="#22283a" stroke-width="3"/><rect x="${x+21}" y="${y-12}" width="14" height="24" rx="6" fill="#ff5a3c" stroke="#22283a" stroke-width="3"/>`
+    :`<rect x="${x-14}" y="${y+10}" width="28" height="9" rx="3" fill="#e9e1c8" stroke="#b8ad8c" stroke-width="1.5" transform="rotate(-8 ${x} ${y+14})"/><rect x="${x-14}" y="${y+10}" width="28" height="9" rx="3" fill="#e9e1c8" stroke="#b8ad8c" stroke-width="1.5" transform="rotate(8 ${x} ${y+14})"/>`;
+  return`<g class="pp${me?' me':''}">
+    <ellipse cx="${x}" cy="${y+92}" rx="58" ry="12" fill="rgba(0,0,0,.25)"/>
+    <path d="M${x-50} ${y+92}q0-58 50-58t50 58z" fill="${shirt}"/><path d="M${x-50} ${y+92}q0-58 50-58t50 58z" fill="url(#shd)"/>
+    <circle cx="${x}" cy="${y}" r="27" fill="${skin}"/><path d="M${x-27} ${y-4}q2-26 27-26t27 26q-10-12-27-12t-27 12z" fill="#3a2516"/>
+    ${role!=='kor'?`<circle cx="${x-9}" cy="${y-3}" r="3" fill="#222"/><circle cx="${x+9}" cy="${y-3}" r="3" fill="#222"/>`:''}
+    ${role==='sagir'?`<path d="M${x-8} ${y+12}q8 6 16 0" stroke="#7a3b22" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:role==='kor'?`<path d="M${x-7} ${y+12}q7 5 14 0" stroke="#7a3b22" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:''}
+    ${acc}</g>`;
+}
+function sceneSVG(B,role){
+  const showLamp=role==='sagir'||role==='all'||role==='izle',lc=LAMP[B.lc][1];
+  const lampFill=showLamp?lc:'#5a5f6e';
+  const bub=(x,y,r)=>{const e=[...B.chat].reverse().find(q=>q.r===r&&feedVisible(q,role)&&Date.now()-(bSceneT[q.i]||0)<6000);if(!e)return'';
+    if(e.k==='sign')return`<foreignObject x="${x-60}" y="${y-118}" width="120" height="96"><div class="sbub sign">${signArt(e.x,'sm2')}</div></foreignObject>`;
+    return`<foreignObject x="${x-90}" y="${y-100}" width="180" height="70"><div class="sbub">${esc(e.x)}</div></foreignObject>`};
+  const tag=(x,y,r)=>`<g class="ntag"><rect x="${x-62}" y="${y}" width="124" height="22" rx="11" fill="${r===role?'#ffd34d':'rgba(10,14,40,.75)'}"/><text x="${x}" y="${y+15}" text-anchor="middle" fill="${r===role?'#2a1c00':'#fff'}" font-size="12" font-weight="700" font-family="Rubik,sans-serif">${ROLE[r]}${pname(r)?' · '+pname(r):''}${r===role?' (sen)':''}</text></g>`;
+  return`<svg viewBox="0 0 640 360" class="scene3d" role="img" aria-label="Masa">
+  <defs>
+    <linearGradient id="wal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset="1" stop-color="#46336b"/></linearGradient>
+    <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset="1" stop-color="#2e1c10"/></linearGradient>
+    <radialGradient id="tbl" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#b9824f"/><stop offset=".7" stop-color="#8a5a32"/><stop offset="1" stop-color="#5e3a1d"/></radialGradient>
+    <radialGradient id="skn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe0c0"/><stop offset="1" stop-color="#d9935e"/></radialGradient>
+    <linearGradient id="shd" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="glw"><stop offset="0" stop-color="${lampFill}" stop-opacity=".75"/><stop offset="1" stop-color="${lampFill}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bxt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7180"/><stop offset="1" stop-color="#3a3e48"/></linearGradient>
+  </defs>
+  <rect width="640" height="230" fill="url(#wal)"/><rect y="230" width="640" height="130" fill="url(#flr)"/>
+  <rect x="250" y="30" width="140" height="90" rx="6" fill="#1b1638" stroke="#6a5a9a" stroke-width="5"/><path d="M320 30v90M250 75h140" stroke="#6a5a9a" stroke-width="4"/>
+  <line x1="320" y1="0" x2="320" y2="40" stroke="#222" stroke-width="2"/><path d="M300 40h40l-8 14h-24z" fill="#333"/>
+  ${personSVG(320,128,'dilsiz',role==='dilsiz','#7b5cff')}
+  ${personSVG(130,170,'kor',role==='kor','#2a9d8f')}
+  ${personSVG(510,170,'sagir',role==='sagir','#e76f51')}
+  <ellipse cx="320" cy="292" rx="285" ry="58" fill="#3e2612"/>
+  <ellipse cx="320" cy="270" rx="285" ry="66" fill="url(#tbl)"/><ellipse cx="320" cy="262" rx="250" ry="48" fill="#fff" opacity=".05"/>
+  <g transform="translate(290 190)"><path d="M14 54h44l-5 26H19z" fill="#5e3a1d" opacity=".35"/>
+    <path d="M0 18 L40 0 L80 18 L40 36 Z" fill="#888e9c"/><path d="M0 18 L40 36 L40 74 L0 56 Z" fill="url(#bxt)"/><path d="M80 18 L40 36 L40 74 L80 56 Z" fill="#2c2f37"/>
+    <rect x="8" y="34" width="22" height="9" rx="2" fill="#120404" transform="skewY(24)"/>
+  </g>
+  <circle cx="330" cy="186" r="46" fill="url(#glw)" class="${showLamp?'lglow':''}"/>
+  <path d="M322 196h16v10h-16z" fill="#888"/><circle cx="330" cy="184" r="15" fill="${lampFill}" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+  ${showLamp?'':`<text x="330" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">?</text>`}
+  <g transform="translate(272 236) rotate(-6)"><path d="M0 8 L44 0 L48 26 L4 34 Z" fill="#f4ecd6" stroke="#8a6a3a" stroke-width="2"/><path d="M46 0 L90 8 L86 34 L48 26 Z" fill="#efe5c8" stroke="#8a6a3a" stroke-width="2"/><path d="M10 14l28-5M10 20l28-5M56 9l26 5M56 15l26 5" stroke="#b8a77a" stroke-width="1.5"/></g>
+  ${tag(130,276,'kor')}${tag(510,276,'sagir')}${tag(320,218,'dilsiz')}
+  ${bub(130,170,'kor')}${bub(510,170,'sagir')}${bub(320,128,'dilsiz')}
+  </svg>`;
+}
+const bSceneT={};
+
+/* ---- bomba (yakın görünüş) ---- */
+function bombPanel(B,inter,gray){
+  const dis=x=>(!inter||x)?' disabled':'';
+  const lamp=gray?`<div class="blamp off"><i></i><span>?</span></div>`:`<div class="blamp" style="--lc:${LAMP[B.lc][1]}"><i></i><span>${LAMP[B.lc][0]}</span></div>`;
+  return`<div class="b3d${gray?' gray':''}"><div class="bomb${B.res==='boom'?' dead':''}${B.res==='win'?' won':''}"><div class="dyn"><i></i><i></i><i></i><i></i><span class="fuse"></span></div>
+  <div class="bhead"><div class="ledt">${mmss(B.left)}</div>${lamp}<div class="strk" aria-label="Hata ${B.str}/${B.max}">${Array.from({length:B.max},(_,i)=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div></div>
+  <div class="mods">
+   <div class="mod${B.w.done?' ok':''}"><div class="mt">Kablolar (${B.w.c.length})<i></i></div><div class="wires">${B.w.c.map((c,i)=>`<button class="wire${B.w.cut.includes(i)?' cut':''}" style="--wc:var(--w-${c})" data-bw="${i}"${dis(B.w.done||B.w.cut.includes(i))}><span>${i+1}</span><em></em><i></i><em></em></button>`).join('')}</div></div>
+   ${B.a.on?`<div class="mod${B.a.done?' ok':''}"><div class="mt">Ok düğmeleri<i></i></div><div class="apad"><div class="aplate"><b>${ASYM[B.a.s][0]}</b><small>${ASYM[B.a.s][1]}</small></div>
+     <div class="across">${['U','L','R','D'].map(d=>`<button class="ak ak-${d}" data-ba="${d}"${dis(B.a.done)} aria-label="${ARR[d][1]}">${ARR[d][0]}</button>`).join('')}</div>
+     <div class="aprog">${Array.from({length:B.a.n},(_,i)=>`<i class="${i<B.a.pr.length?'on':''}"></i>`).join('')}</div></div></div>`:''}
+  </div><span class="glare"></span></div></div>`;
+}
+/* ---- kitap ---- */
+function bookPages(){
+  const L=Object.entries(LAMP);
+  return[
+    `<h3>Bomba Kitabı</h3><p>Sağır ampulün <b>rengini</b> söyler. Kör kaç <b>kablo</b> olduğunu ve ok düğmelerindeki <b>şekli</b> söyler.</p><p>Sen cevabı bu kitapta bul ve <b>elinle göster</b>. Ellerini sadece Sağır görür; o da Kör'e söyler.</p><p class="bhint">Sayfayı çevirmek için oka bas ya da parmağınla kaydır →</p>`,
+    `<h3>1 · Kablolar</h3><p>Ampul rengi ve kablo sayısına bak. Kesilecek kablonun <b>numarası</b>:</p><table class="mtab"><tr><th>Ampul</th><th>3 kablo</th><th>4 kablo</th><th>5 kablo</th><th>6 kablo</th></tr>${L.map(([k,v])=>`<tr><td><i class="ldot" style="--lc:${v[1]}"></i>${v[0]}</td>${[3,4,5,6].map(n=>`<td><b>${WT[k][n]}</b></td>`).join('')}</tr>`).join('')}</table><p class="bhint">Bir bölüm çözülünce ampulün rengi <b>değişir</b>!</p>`,
+    `<h3>2 · Ok düğmeleri</h3><p>Ampul rengi ve plakadaki şekle bak. Oklara <b>bu sırayla</b> basılır (seviye 2'de ilk 3 ok):</p><table class="mtab"><tr><th>Ampul</th>${ASKEYS.map(s=>`<th>${ASYM[s][0]} ${ASYM[s][1]}</th>`).join('')}</tr>${L.map(([k,v])=>`<tr><td><i class="ldot" style="--lc:${v[1]}"></i>${v[0]}</td>${ASKEYS.map(s=>`<td class="arw">${[...AT[k][s]].map(d=>ARR[d][0]).join('')}</td>`).join('')}</tr>`).join('')}</table>`,
+    `<h3>İpuçları</h3><p>👆👇👈👉 ile okları göster, parmaklarla sayıları göster.</p><p>Anlamazsan 🤷 <b>Anlamadım</b>, bir daha duymak istersen 🔁 <b>Tekrar söyle</b>.</p><p>Yanlış kablo ya da yanlış ok = 1 hata. Hata hakkı bitince bomba patlar!</p>`
+  ];
+}
+function bookHTML(){const P=bookPages();bPage=Math.max(0,Math.min(P.length-1,bPage));
+  return`<div class="book3d"><div class="book" id="bBook">${P.map((h,i)=>`<div class="bpage${i<bPage?' flipped':''}" style="z-index:${P.length-i}"><div class="bpf">${h}<span class="pno">${i+1}/${P.length}</span></div><div class="bpb"></div></div>`).join('')}</div>
+  <div class="bnav"><button class="btn sm" data-bpg="-1"${bPage===0?' disabled':''}>← Önceki</button><span>Sayfa ${bPage+1}/${P.length}</span><button class="btn sm main" data-bpg="1"${bPage===P.length-1?' disabled':''}>Sonraki →</button></div></div>`}
+function flipBook(d){const P=bookPages().length;const nb=Math.max(0,Math.min(P-1,bPage+d));if(nb===bPage)return;bPage=nb;
+  const pg=document.querySelectorAll('#bBook .bpage');pg.forEach((p,i)=>p.classList.toggle('flipped',i<bPage));
+  const nav=document.querySelector('.bnav');if(nav){nav.children[0].disabled=bPage===0;nav.children[1].textContent=`Sayfa ${bPage+1}/${P}`;nav.children[2].disabled=bPage===P-1}if(!S.sfxOff)sfx('card')}
+
+function talkHTML(role){
+  if(role==='kor'||role==='sagir'||role==='all')return`<form class="talk" id="bTalk"><input class="inp" id="bSay" maxlength="80" autocomplete="off" placeholder="${role==='kor'?'Söyle (Dilsiz duyar, Sağır duyamaz)':role==='sagir'?'Söyle (Kör ve Dilsiz duyar)':'Yaz…'}"><button class="btn go">Söyle</button></form>`;
+  if(role==='dilsiz')return`<div class="signs"><p class="lbl">Elinle göster (sadece Sağır görür):</p><div id="bSigns">${signsPad()}</div></div>`;
+  return'';
+}
 function renderBomb(){
   const B=curB();if(!B)return;
   const role=myRole(),key=role+':'+B.id,body=$('bBody');
+  for(const e of B.chat)if(!bSceneT[e.i+':'+B.id]){bSceneT[e.i+':'+B.id]=1;bSceneT[e.i]=Date.now()}
   if(key!==bKey){
     bKey=key;bPrev={str:B.str,res:B.res,n:B.chat.length?B.chat[B.chat.length-1].i:0};
-    const parts=[];
-    if(role==='kor')parts.push(listenHTML(),'<div class="feed" id="bFeed"></div>',talkHTML(role));
-    else if(role==='sagir')parts.push('<div id="bBomb"></div>','<div class="feed" id="bFeed"></div>',talkHTML(role));
-    else if(role==='dilsiz')parts.push('<div id="bStat"></div>','<div class="feed" id="bFeed"></div>',talkHTML(role),manualHTML());
-    else if(role==='izle')parts.push('<div id="bBomb"></div>','<div class="feed" id="bFeed"></div>');
-    else parts.push('<p class="tip">Tek başına deneme: üç rolün bilgisi de sende. Sesleri dinle, kural kitabına bak, bombayı çöz. Asıl eğlence online\'da 3 kişiyle!</p>','<div id="bBomb"></div>',listenHTML(),manualHTML());
-    body.innerHTML='<div id="bRes"></div>'+parts.join('')+(role==='sagir'||role==='dilsiz'||role==='izle'?'<div id="bHand" class="bhand" hidden></div>':'');
-    if(role!=='all'&&!TESTER)setTimeout(()=>modal(`<div class="rolemk">${monkeySVG(ROLEPOSE[role]||'')}</div><h2>Senin rolün: ${ROLE[role]}</h2><p>${ROLEINFO[role]||'Bu oyunu izliyorsun.'}</p><p>Süre 5 dakika, 3 hata yaparsanız bomba patlar.</p><button class="btn main" data-act="close">Anladım</button>`),300);
+    const P=[];
+    if(role==='kor')P.push('<div class="blind"><div class="lmk">'+monkeySVG('eyes')+'</div><p><b>Gözlerin bağlı.</b> Sadece önündeki bombayı el yordamıyla görüyorsun, renkler yok. Kaç kablo olduğunu söyle; Sağır sana ne yapacağını söyleyecek.</p></div>','<div id="bBomb"></div>','<div class="feed" id="bFeed"></div>',talkHTML(role));
+    else if(role==='sagir')P.push('<div id="bScene"></div>','<div id="bBomb"></div>','<div class="feed" id="bFeed"></div>',talkHTML(role));
+    else if(role==='dilsiz')P.push('<div id="bScene"></div>','<div class="feed" id="bFeed"></div>',talkHTML(role),bookHTML());
+    else if(role==='izle')P.push('<div id="bScene"></div>','<div id="bBomb"></div>','<div class="feed" id="bFeed"></div>');
+    else P.push('<p class="tip">Tek başına deneme: her şeyi sen görüyorsun. Ampul rengine ve kablo sayısına bak, kitaptan cevabı bul. Asıl eğlence online\'da 3 kişiyle!</p>','<div id="bScene"></div>','<div id="bBomb"></div>',bookHTML());
+    body.innerHTML='<div id="bRes"></div>'+P.join('')+(role==='sagir'||role==='izle'?'<div id="bHand" class="bhand" hidden></div>':'');
+    if(role!=='all'&&!TESTER)setTimeout(()=>modal(`<div class="rolemk">${monkeySVG(ROLEPOSE[role]||'')}</div><h2>Senin rolün: ${ROLE[role]}</h2><p>${ROLEINFO[role]||'Bu oyunu izliyorsun.'}</p><p>Süre ${mmss(B.left)}, ${B.max} hata yaparsanız bomba patlar.</p><button class="btn main" data-act="close">Anladım</button>`),300);
   }
-  const mine=role==='sagir'||role==='all';
-  {const bb=$('bBomb');if(bb){const ph=bombPanel(B,mine),k=ph.replace(/<div class="ledt">[^<]*<\/div>/,'');
+  const setH=(el,h)=>{if(el&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
+  {const bb=$('bBomb');if(bb){const ph=bombPanel(B,role==='kor'||role==='all',role==='kor'),k=ph.replace(/<div class="ledt">[^<]*<\/div>/,'');
     if(bb.dataset.h!==k){bb.dataset.h=k;bb.innerHTML=ph}else{const l=bb.querySelector('.ledt');if(l)l.textContent=mmss(B.left)}}}
-  if($('bStat'))$('bStat').innerHTML=`<div class="bstat"><div class="ledt">${mmss(B.left)}</div><div class="strk">${Array.from({length:B.max||3},(_,i)=>`<i class="${i<B.str?'on':''}"></i>`).join('')}</div><span class="chip">Kablolar <b>${B.w.done?'✓':'…'}</b></span><span class="chip">Düğme <b>${B.d.done?'✓':'…'}</b></span>${B.k.off?'':`<span class="chip">Şifre <b>${B.k.done?'✓':'…'}</b></span>`}</div>`;
+  if($('bScene'))setH($('bScene'),sceneSVG(B,role));
   const f=$('bFeed');
   if(f){const list=B.chat.filter(e=>feedVisible(e,role));
-    f.innerHTML=`<p class="lbl">${role==='kor'?'Duydukların':role==='sagir'?'Gördüğün işaretler':role==='dilsiz'?'Duydukların':'Konuşmalar'}</p>`+(list.length?list.map(e=>`<div class="fl r-${e.r}${e.k==='sign'?' sign':''}"><b>${ROLE[e.r]}${pname(e.r)?' ('+pname(e.r)+')':''}${e.k==='sign'?' işaret yaptı':''}:</b> ${e.k==='sign'?signArt(e.x,'sm'):''}<span>${esc(e.x)}</span></div>`).join(''):'<p class="empty">Henüz bir şey yok.</p>');
+    setH(f,`<p class="lbl">${role==='kor'?'Duydukların':role==='sagir'?'Gördüğün işaretler':role==='dilsiz'?'Duydukların':'Konuşmalar'}</p>`+(list.length?list.map(e=>`<div class="fl r-${e.r}${e.k==='sign'?' sign':''}"><b>${ROLE[e.r]}${pname(e.r)?' ('+pname(e.r)+')':''}${e.k==='sign'?' gösterdi':''}:</b> ${e.k==='sign'?signArt(e.x,'sm'):''}<span>${esc(e.x)}</span></div>`).join(''):'<p class="empty">Henüz bir şey yok.</p>'));
     f.scrollTop=f.scrollHeight}
   const ps=bOnline()?['kor','sagir','dilsiz'].map(r=>`<span class="chip${r===role?' p on':''}" style="--pc:var(--near)">${ROLE[r]}: <b>${pname(r)||'—'}</b></span>`).join(''):'';
   {const bi=$('bInfo');if(!bi.querySelector('#bChips'))bi.innerHTML='<div id="bTop" style="display:contents"></div><div id="bChips" style="display:contents"></div><div id="bLvs" style="display:contents"></div>';
-  const setH=(id,h)=>{const el=$(id);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
-  setH('bTop',(TESTER?`<div class="tbar"><span>🔓 Tester · rolü değiştir:</span>${[['','Normal'],['kor','Kör'],['sagir','Sağır'],['dilsiz','Dilsiz'],['all','Hepsi']].map(([r,l])=>`<button class="${bTestRole===r?'on':''}" data-trole="${r}">${l}</button>`).join('')}</div>`:''));setH('bChips',`<span class="chip">Rolün <b>${ROLE[role]}</b></span>${role==='kor'?'':`<span class="chip">Süre <b>${mmss(B.left)}</b></span>`}<span class="chip">Seviye <b>${B.lv||1}</b></span><span class="chip">Hata <b>${B.str}/${B.max||3}</b></span>${ps}`);setH('bLvs',(bOnline()?'':`<div class="lvbar"><span>Seviye seç:</span>${Array.from({length:BMAX},(_,i)=>i+1).map(l=>{const lock=!TESTER&&l>(S.bombLv||1);return`<button class="${l===(B.lv||1)?'on':''}" data-blv="${l}"${lock?' disabled':''}>${lock?'🔒':l}</button>`}).join('')}</div>`));}
+  setH($('bTop'),TESTER?`<div class="tbar"><span>🔓 Tester · rolü değiştir:</span>${[['','Normal'],['kor','Kör'],['sagir','Sağır'],['dilsiz','Dilsiz'],['all','Hepsi']].map(([r,l])=>`<button class="${bTestRole===r?'on':''}" data-trole="${r}">${l}</button>`).join('')}</div>`:'');
+  setH($('bChips'),`<span class="chip">Rolün <b>${ROLE[role]}</b></span><span class="chip">Süre <b>${mmss(B.left)}</b></span><span class="chip">Seviye <b>${B.lv}</b></span><span class="chip">Hata <b>${B.str}/${B.max}</b></span>${ps}`);
+  setH($('bLvs'),bOnline()?'':`<div class="lvbar"><span>Seviye seç:</span>${Array.from({length:BMAX},(_,i)=>i+1).map(l=>{const lock=!TESTER&&l>(S.bombLv||1);return`<button class="${l===B.lv?'on':''}" data-blv="${l}"${lock?' disabled':''}>${lock?'🔒':l}</button>`}).join('')}</div>`);}
   // efektler
   const last=B.chat.length?B.chat[B.chat.length-1].i:0,deaf=role==='sagir';
   if(bPrev){
     if(B.str>bPrev.str){const s=$('bmbScr');s.classList.remove('hurt');void s.offsetWidth;s.classList.add('hurt');if(!deaf)sfx('bad')}
-    if(last>bPrev.n){const e=B.chat[B.chat.length-1];if(e.k==='sign'&&e.r===role)showHand(e.x,'Gösterdiğin');if(feedVisible(e,role)&&e.r!==role){if(e.k==='sign')showHand(e.x,'Dilsiz gösteriyor');else if(!deaf)sfx('pop')}}
+    if(last>bPrev.n){const e=B.chat[B.chat.length-1];if(feedVisible(e,role)&&e.r!==role){if(e.k==='sign')showHand(e.x,'Dilsiz gösteriyor');else if(!deaf)sfx('pop')}setTimeout(()=>{if(curScr==='bmbScr'&&$('bScene'))$('bScene').dataset.h='',renderBomb()},6100)}
+    if(B.lc!==bPrev.lc&&bPrev.lc&&(role==='sagir'||role==='all'))fxSplash('Ampul: '+LAMP[B.lc][0],LAMP[B.lc][1]);
+    if((B.w.done&&!bPrev.wd)||(B.a.done&&!bPrev.ad&&B.a.on)){if(!deaf)sfx('good')}
     if(B.res&&!bPrev.res){
       if(B.res==='boom'){const s=$('bmbScr');s.classList.remove('kaboom');void s.offsetWidth;s.classList.add('kaboom');if(!deaf)boomSound();fxSplash('BUM!','#ff5a3c')}
-      else{confetti();if(!deaf)sfx('win');fxSplash('ÇÖZÜLDÜ!','#22b455');const c=(bOnline()?80:40)+((B.lv||1)-1)*15;S.coins+=c;if(!bOnline()&&(B.lv||1)>=(S.bombLv||1))S.bombLv=Math.min(BMAX,(B.lv||1)+1);save();updCoins();toast(`+${c} puan`)}
+      else{confetti();if(!deaf)sfx('win');fxSplash('ÇÖZÜLDÜ!','#22b455');const c=(bOnline()?80:40)+(B.lv-1)*15;S.coins+=c;if(!bOnline()&&B.lv>=(S.bombLv||1))S.bombLv=Math.min(BMAX,B.lv+1);save();updCoins();toast(`+${c} puan`)}
     }
   }
-  bPrev={str:B.str,res:B.res,n:last};
-  $('bRes').innerHTML=B.res?`<div class="bres ${B.res}"><h2>${B.res==='win'?'Bomba çözüldü!':'BUM! Bomba patladı.'}</h2><p>${B.res==='win'?`${mmss(B.left)} kala başardınız.`:`Doğrusu: ${wireAns(B.w.c,B.w.p)+1}. kablo · düğmeye ${BT[B.d.c][B.d.n-1]} kez · şifre ${keyOrder(B.k).map(s=>SYM[s][1]).join(' → ')}`}</p><div class="row2">${(()=>{const nx=B.res==='win'&&(B.lv||1)<BMAX?`<button class="btn main" data-act="bNext">Seviye ${(B.lv||1)+1} →</button>`:'';const again=`<button class="btn${nx?'':' main'}" data-act="bNew">${B.res==='win'?'Bu seviyeyi tekrar':'Tekrar dene'}</button>`;return bOnline()?(ON.host?nx+again+'<button class="btn" data-act="olLobby">Lobi</button>':'<span>Oda sahibi yeni bomba başlatabilir.</span>'):nx+again})()}</div></div>`:'';
+  bPrev={str:B.str,res:B.res,n:last,lc:B.lc,wd:B.w.done,ad:B.a.done};
+  setH($('bRes'),B.res?`<div class="bres ${B.res}"><h2>${B.res==='win'?'Bomba çözüldü!':'BUM! Bomba patladı.'}</h2><p>${B.res==='win'?`${mmss(B.left)} kala başardınız.`:`Ampul ${LAMP[B.lc][0]}: ${wireAns(B)+1}. kablo${B.a.on?` · oklar ${arrAns(B).map(d=>ARR[d][0]).join(' ')}`:''}`}</p><div class="row2">${(()=>{const nx=B.res==='win'&&B.lv<BMAX?`<button class="btn main" data-act="bNext">Seviye ${B.lv+1} →</button>`:'';const again=`<button class="btn${nx?'':' main'}" data-act="bNew">${B.res==='win'?'Bu seviyeyi tekrar':'Tekrar dene'}</button>`;return bOnline()?(ON.host?nx+again+'<button class="btn" data-act="olLobby">Lobi</button>':'<span>Oda sahibi yeni bomba başlatabilir.</span>'):nx+again})()}</div></div>`:'');
 }
 /* online, oda sahibi */
-function bHostNew(lv){if(lv)ON.st.cfg.lv=lv;
+function bHostNew(lv){
+  if(lv)ON.st.cfg.lv=lv;
   const st=ON.st;if(st.players.length<3&&!TESTER){toast('Bu oyun için 3 kişi gerekiyor.');return}
   const B=bombNew(st.cfg.lv||1),pick=st.cfg.pick||{},ro={},used=new Set(),RL=['kor','sagir','dilsiz'];
   for(const r of RL){const i=st.players.findIndex(p=>p.k===pick[r]);if(i>=0&&!used.has(i)){ro[r]=i;used.add(i)}}
   const free=shuffle(st.players.map((p,i)=>i).filter(i=>!used.has(i)));
-  for(const r of RL)if(ro[r]==null)ro[r]=free.length?free.shift():0; // tester: eksik roller oda sahibinde
+  for(const r of RL)if(ro[r]==null)ro[r]=free.length?free.shift():0;
   B.ro=ro;
   st.g='bomba';st.b=B;delete st.w;delete st.m;delete st.u;pushSt();
   clearInterval(ON.bi);ON.bi=setInterval(()=>{if(!ON||ON.st.g!=='bomba'){clearInterval(ON&&ON.bi);return}const b=ON.st.b;if(b.res)return;b.left--;if(b.left<=0){b.left=0;b.res='boom'}pushSt()},1000);
@@ -1745,20 +1853,90 @@ function pickRole(pi,r){
 }
 function bHostApply(pi,a){const B=ON.st.b;if(!B||!B.ro)return;const role=pi===0&&TESTER&&bTestRole?(bTestRole==='izle'?'':bTestRole):Object.keys(B.ro).find(r=>B.ro[r]===pi);if(role&&bApply(B,role,a))pushSt()}
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-bw],[data-bp],[data-bs],[data-bk],[data-bl],[data-bsign],[data-stab],[data-prole],[data-blv],[data-act=bNew],[data-act=bNext]');if(!t)return;
+  const t=e.target.closest('[data-bw],[data-ba],[data-bsign],[data-stab],[data-prole],[data-blv],[data-bpg],[data-act=bNew],[data-act=bNext]');if(!t)return;
   const d=t.dataset;
   if(d.stab){bSignTab=d.stab;if($('bSigns'))$('bSigns').innerHTML=signsPad();return}
   if(d.prole){olAct({t:'prole',r:d.prole});return}
+  if(d.bpg){flipBook(+d.bpg);return}
   if(d.bw!=null)bAct({t:'bw',i:+d.bw});
-  else if(d.bp!=null)bAct({t:'bp'});
-  else if(d.bs!=null)bAct({t:'bs'});
-  else if(d.bk!=null)bAct({t:'bk',s:+d.bk});
-  else if(d.bl)playBomb(d.bl,curB());
+  else if(d.ba)bAct({t:'ba',d:d.ba});
   else if(d.bsign){bAct({t:'sign',x:d.bsign});t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap')}
   else if(d.blv){if(!bOnline())startBomb(+d.blv)}
   else if(d.act==='bNew'||d.act==='bNext'){const B=curB(),lv=Math.min(BMAX,((B&&B.lv)||1)+(d.act==='bNext'?1:0));if(bOnline()){if(ON.host)bHostNew(lv)}else startBomb(lv)}
 });
+// kitapta parmakla kaydırma
+{let sx=null;document.addEventListener('pointerdown',e=>{if(e.target.closest('#bBook'))sx=e.clientX});
+ document.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)flipBook(dx<0?1:-1)})}
 document.addEventListener('submit',e=>{if(e.target.id==='bTalk'){e.preventDefault();const i=$('bSay');const x=i.value.trim();if(x){bAct({t:'say',x});i.value=''}}});
+
+
+/* ================= SESLİ KONUŞMA ================= */
+// Ses, oyunun kendi sunucusu üzerinden iletilir (sadece sitede, Render'da çalışır).
+const VC={mode:S.vcMode||'bas',on:false,muted:false,talk:false,stream:null,ctx:null,src:null,proc:null,peers:{},speak:{},me:0,unsub:null};
+const vcOK=()=>!!(ON&&ON.nr&&ON.nr.audioOut);
+const vcCanSpeak=()=>!(bOnline()&&myRole()==='dilsiz');
+const vcCanHear=()=>!(bOnline()&&myRole()==='sagir');
+const MU=new Float32Array(256);for(let i=0;i<256;i++){const u=~i&255,sg=u&128,ex=(u>>4)&7,mn=u&15;const x=(((mn<<3)+132)<<ex)-132;MU[i]=(sg?-x:x)/32768}
+function lin2mu(v){let x=Math.round(Math.max(-1,Math.min(1,v))*32635),sg=0;if(x<0){sg=128;x=-x}x+=132;if(x>32767)x=32767;let ex=7;for(let m=0x4000;(x&m)===0&&ex>0;ex--,m>>=1);return(~(sg|(ex<<4)|((x>>(ex+3))&15)))&255}
+function vcCtx(){if(!VC.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;VC.ctx=new C()}if(VC.ctx.state==='suspended')VC.ctx.resume();return VC.ctx}
+function vcAttach(){if(!vcOK()||VC.unsub)return;VC.unsub=ON.nr.onAudio(vcRecv);vcCtx()}
+async function vcStart(){
+  if(VC.on||VC.mode==='kapali'||!vcOK())return VC.on;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Bu tarayıcı mikrofonu desteklemiyor.');return false}
+  const ctx=vcCtx();if(!ctx)return false;
+  try{VC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){toast('Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.');return false}
+  VC.src=ctx.createMediaStreamSource(VC.stream);VC.proc=ctx.createScriptProcessor(2048,1,1);
+  const ratio=ctx.sampleRate/16000;
+  VC.proc.onaudioprocess=e=>{
+    const inp=e.inputBuffer.getChannelData(0);e.outputBuffer.getChannelData(0).fill(0);
+    const live=(VC.mode==='acik'?!VC.muted:VC.talk)&&vcCanSpeak()&&vcOK();if(!live){VC.me=0;return}
+    const n=Math.floor(inp.length/ratio),out=new Uint8Array(n);let pk=0;
+    for(let i=0;i<n;i++){const a=Math.floor(i*ratio),b=Math.max(a+1,Math.floor((i+1)*ratio));let s=0;for(let j=a;j<b;j++)s+=inp[j];s/=(b-a);if(Math.abs(s)>pk)pk=Math.abs(s);out[i]=lin2mu(s)}
+    VC.me=pk;ON.nr.audioOut(out);
+  };
+  VC.src.connect(VC.proc);VC.proc.connect(ctx.destination);VC.on=true;vcUI();return true;
+}
+function vcStop(){
+  try{VC.proc&&VC.proc.disconnect();VC.src&&VC.src.disconnect()}catch(e){}
+  if(VC.stream)VC.stream.getTracks().forEach(t=>t.stop());
+  VC.on=false;VC.talk=false;VC.stream=VC.src=VC.proc=null;
+  if(VC.unsub){try{VC.unsub()}catch(e){}VC.unsub=null}VC.peers={};vcUI();
+}
+function vcRecv(peer,u8){
+  if(VC.mode==='kapali'||!vcCanHear())return;const ctx=vcCtx();if(!ctx||!u8.length)return;
+  const sr=ctx.sampleRate,ratio=sr/16000,n=Math.floor(u8.length*ratio),buf=ctx.createBuffer(1,n,sr),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++){const f=i/ratio,j=f|0,t=f-j,a=MU[u8[j]],b=MU[u8[Math.min(u8.length-1,j+1)]];d[i]=a+(b-a)*t}
+  const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);
+  const now=ctx.currentTime;let t=VC.peers[peer]||0;if(t<now+.03||t>now+1)t=now+.12;s.start(t);VC.peers[peer]=t+buf.duration;VC.speak[peer]=Date.now();
+}
+function vcUI(){
+  let b=$('vcBox');
+  const show=!!(ON&&ON.st&&vcOK()&&VC.mode!=='kapali');
+  if(!show){if(b)b.hidden=true;return}
+  if(!b){b=document.createElement('div');b.id='vcBox';b.className='vcbox';document.body.appendChild(b)}
+  b.hidden=false;
+  const names=Object.entries(VC.speak).filter(([,t])=>Date.now()-t<450).map(([k])=>{const p=ON.st.players.find(q=>q.k===k);return p?esc(clean(p.n)):'?'});
+  const speak=vcCanSpeak(),hear=vcCanHear();
+  const lbl=!speak?'🤐 Dilsizsin, konuşamazsın':VC.mode==='acik'?(VC.on&&!VC.muted?'🎙️ Mikrofon açık · kapat':'🎤 Mikrofonu aç'):(VC.talk?'🔴 Konuşuyorsun…':'🎤 Basılı tut, konuş');
+  const h=`${!hear?'<p class="vcn">🎧 Sağırsın: kimseyi duymuyorsun</p>':names.length?`<p class="vcn">🔊 ${names.join(', ')}</p>`:''}<button class="vcb${VC.talk||(VC.mode==='acik'&&VC.on&&!VC.muted)?' live':''}" id="vcBtn"${speak?'':' disabled'} style="--lv:${Math.min(1,VC.me*4).toFixed(2)}">${lbl}</button>`;
+  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
+}
+setInterval(()=>{if(ON)vcUI()},250);
+document.addEventListener('pointerdown',async e=>{
+  if(VC.ctx&&VC.ctx.state==='suspended')VC.ctx.resume();
+  const t=e.target.closest('#vcBtn');if(!t||t.disabled)return;e.preventDefault();
+  if(VC.mode==='bas'){VC.hold=true;const ok=await vcStart();if(ok&&VC.hold){VC.talk=true;vcUI()}}
+  else{if(!VC.on){await vcStart();VC.muted=false}else VC.muted=!VC.muted;vcUI()}
+});
+const vcRelease=()=>{VC.hold=false;if(VC.talk){VC.talk=false;vcUI()}};
+document.addEventListener('pointerup',vcRelease);document.addEventListener('pointercancel',vcRelease);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#vcBtn'))e.preventDefault()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-vcm]');if(!t)return;VC.mode=t.dataset.vcm;S.vcMode=VC.mode;save();if(VC.mode==='kapali')vcStop();else vcAttach();VC.muted=false;renderLobby();vcUI()});
+function vcLobbyHTML(){
+  if(!vcOK())return`<label>Sesli konuşma</label><p style="margin:0;color:var(--mute);font-size:13px">Sesli konuşma sadece oyunun sitesinde (onrender.com adresinde) çalışır.</p>`;
+  return`<label>Sesli konuşma</label><div class="seg">${[['kapali','Kapalı'],['bas','Bas konuş'],['acik','Hep açık']].map(([v,l])=>`<button data-vcm="${v}" aria-pressed="${VC.mode===v}">${l}</button>`).join('')}</div><p style="margin:0;color:var(--mute);font-size:13px">${VC.mode==='bas'?'Ekranın altındaki 🎤 düğmesine basılı tutarak konuş.':VC.mode==='acik'?'Mikrofonu bir kez aç; kulaklıkla oynarsan yankı olmaz.':'Ses kapalı, sadece yazarak konuşursunuz.'}</p>`;
+}
 
 
 /* bombayı parmakla/fareyle eğ */

@@ -28,7 +28,15 @@ wss.on('connection', ws => {
   let room = null, id = null;
   ws.alive = true;
   ws.on('pong', () => { ws.alive = true; });
-  ws.on('message', raw => {
+  ws.on('message', (raw, isBinary) => {
+    if (isBinary) {
+      // sesli konuşma: ses paketini odadaki diğer kişilere gönderen kimliğiyle ilet
+      if (!room || raw.length > 4096) return;
+      const r = rooms.get(room); if (!r) return;
+      const idb = Buffer.from(id), out = Buffer.concat([Buffer.from([idb.length]), idb, raw]);
+      for (const [k, v] of r) if (k !== id && v.ws.readyState === 1) v.ws.send(out, { binary: true });
+      return;
+    }
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (m.t === 'join' && !room && typeof m.room === 'string' && /^[a-z0-9-]{1,40}$/.test(m.room)) {
       if (!rooms.has(m.room)) rooms.set(m.room, new Map());
